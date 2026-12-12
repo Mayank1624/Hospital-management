@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Department | Hospital Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/style4.css}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h2>🏥 Hospital Management</h2>
+        <a href="/departments">Back to Departments</a>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <h2 class="edit-heading">Update Department Details</h2>
+
+        <!-- EDIT FORM -->
+        <form class="edit-department-form"
+              th:action="@{/departments/update/{id}(id=${department.id})}"
+              method="post">
+
+            <label>Department Name</label>
+
+            <input type="text"
+                   name="name"
+                   th:value="${department.name}"
+                   placeholder="Enter Department Name"
+                   required>
+
+            <label>Department Description</label>
+
+            <input type="text"
+                   name="description"
+                   th:value="${department.description}"
+                   placeholder="Enter Department Description"
+                   required>
+
+            <button type="submit">
+                Update Department
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

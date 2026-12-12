@@ -1,86 +1,298 @@
 
-/* =========================
-   DEPARTMENTS PAGE DESIGN
-========================= */
+/* =====================================
+   COMMON STYLING
+===================================== */
 
-body:has(.cards) {
-    background: #f5f9fc;
+* {
+    box-sizing: border-box;
 }
 
-/* Departments Container */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+nav {
+    background: linear-gradient(135deg, #075985, #0e7490);
+    color: white;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+nav h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: white;
+    color: #075985;
+}
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
 
 .container {
-    padding: 65px 7%;
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 25px;
 }
 
-/* Departments Cards */
-
-.container .cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+.container h2 {
+    color: #075985;
+    margin-bottom: 22px;
 }
 
-/* Department Card */
+/* =====================================
+   ADD DEPARTMENT FORM
+===================================== */
 
-.container .card {
+.container form[action="/departments/add"] {
     background: white;
-    padding: 40px 25px;
-    border-radius: 18px;
-    text-align: center;
-    border: 1px solid #e2edf2;
+    padding: 25px;
+    border-radius: 14px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.container form[action="/departments/add"] input {
+    flex: 1;
+    min-width: 200px;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.container form input:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+/* ADD BUTTON */
+
+.container form[action="/departments/add"] button {
+    background: #0891b2;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
     transition: 0.3s;
-    position: relative;
-    overflow: hidden;
 }
 
-/* Top Color Line */
-
-.container .card::before {
-    content: "";
-    display: block;
-    width: 60px;
-    height: 5px;
-    background: #087f8c;
-    border-radius: 10px;
-    margin: 0 auto 25px;
+.container form[action="/departments/add"] button:hover {
+    background: #075985;
+    transform: translateY(-2px);
 }
 
-/* Department Heading */
+/* =====================================
+   DEPARTMENT CARDS
+===================================== */
 
-.container .card h3 {
-    font-size: 23px;
-    color: #123b50;
-    margin-bottom: 18px;
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
 }
 
-/* Description */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border-left: 5px solid #0891b2;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+}
 
-.container .card p {
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: #075985;
+    font-size: 21px;
+    margin-top: 0;
+}
+
+.card p {
     color: #64748b;
-    font-size: 16px;
     line-height: 1.6;
+    margin-bottom: 0;
 }
 
-/* Hover Effect */
+/* =====================================
+   EDIT BUTTON
+===================================== */
 
-.container .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(8, 127, 140, 0.15);
-    border-color: #087f8c;
+.card > div > a {
+    display: block;
+    text-decoration: none;
+    margin-top: 20px;
 }
 
-/* Mobile */
+.card > div > a button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0284c7, #075985);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-@media (max-width: 768px) {
+.card > div > a button:hover {
+    background: #075985;
+    transform: translateY(-2px);
+}
 
-    .container .cards {
-        grid-template-columns: 1fr;
+/* =====================================
+   DELETE BUTTON
+===================================== */
+
+.card > div > form {
+    margin-top: 12px;
+}
+
+.card > div > form button {
+    width: 100%;
+    padding: 12px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card > div > form button:hover {
+    background: #991b1b;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   EDIT DEPARTMENT PAGE
+===================================== */
+
+.edit-heading {
+    text-align: center;
+    margin-top: 35px;
+    color: #075985;
+}
+
+.edit-department-form {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.edit-department-form label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #075985;
+}
+
+.edit-department-form input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.edit-department-form input:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+
+.edit-department-form button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #0891b2, #075985);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-department-form button:hover {
+    background: #075985;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+    nav {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
     }
 
     .container {
-        padding: 45px 25px;
+        margin: 15px auto;
+        padding: 15px;
     }
 
+    .container form[action="/departments/add"] {
+        flex-direction: column;
+    }
+
+    .container form[action="/departments/add"] input,
+    .container form[action="/departments/add"] button {
+        width: 100%;
+    }
+
+    .edit-department-form {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
 }

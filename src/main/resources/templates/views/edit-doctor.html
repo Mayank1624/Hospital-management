@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor - HealthCare</title>
+    <link rel="stylesheet" th:href="@{/css/doctor.css}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🏥 <span>HealthCare</span></div>
+
+        <div class="nav-links">
+            <a href="/doctors">Back to Doctors</a>
+            <a href="/admin-dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="doctors-section">
+
+        <div class="section-title">
+            <p>ADMIN PANEL</p>
+            <h2>Edit Doctor Details</h2>
+        </div>
+
+        <form th:action="@{/doctors/update/{id}(id=${doctor.id})}"
+              method="post">
+
+            <input type="text"
+                   name="name"
+                   th:value="${doctor.name}"
+                   placeholder="Doctor Name"
+                   required>
+
+            <select name="gender" required>
+                <option value="Male"
+                        th:selected="${doctor.gender == 'Male'}">Male</option>
+
+                <option value="Female"
+                        th:selected="${doctor.gender == 'Female'}">Female</option>
+
+                <option value="Other"
+                        th:selected="${doctor.gender == 'Other'}">Other</option>
+            </select>
+
+            <input type="text"
+                   name="address"
+                   th:value="${doctor.address}"
+                   placeholder="Address"
+                   required>
+
+            <input type="email"
+                   name="email"
+                   th:value="${doctor.email}"
+                   placeholder="Email"
+                   required>
+
+            <input type="text"
+                   name="phone"
+                   th:value="${doctor.phone}"
+                   placeholder="Phone"
+                   required>
+
+            <button type="submit">Update Doctor</button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

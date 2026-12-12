@@ -1,6 +1,7 @@
-/* =========================
-   RESET
-========================= */
+
+/* =====================================
+   GLOBAL STYLING
+===================================== */
 
 * {
     margin: 0;
@@ -9,634 +10,440 @@
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f5f9fc;
-    color: #173b4d;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
 }
 
-
-/* =========================
+/* =====================================
    NAVBAR
-========================= */
+===================================== */
 
 .navbar {
-    height: 72px;
-    padding: 0 7%;
-
+    background: linear-gradient(135deg, #075985, #0e7490);
+    color: white;
+    padding: 18px 40px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-
-    background: white;
-
-    border-bottom: 1px solid #e4edf2;
-
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
 
 .logo {
-    font-size: 23px;
+    font-size: 25px;
     font-weight: bold;
-    color: #087f8c;
-}
-
-.logo span {
-    color: #173b4d;
 }
 
 .nav-links {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 15px;
 }
 
 .nav-links a {
+    color: white;
     text-decoration: none;
-
-    color: #31566a;
-
-    padding: 9px 18px;
-
+    padding: 10px 18px;
     border-radius: 8px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    transition: 0.3s;
-}
-
-.nav-links a:first-child {
-    background: #e7f7f8;
-    color: #087f8c;
+    background: rgba(255,255,255,0.15);
 }
 
 .nav-links a:hover {
-    background: #087f8c;
-    color: white;
+    background: white;
+    color: #075985;
 }
 
+.nav-links form {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
 
-/* =========================
-   HERO
-========================= */
+.nav-links button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+}
+
+/* =====================================
+   HERO SECTION
+===================================== */
 
 .hero {
-    background: linear-gradient(135deg, #087f8c, #075985);
-
-    padding: 70px 20px;
-
+    min-height: 300px;
+    background: linear-gradient(135deg, #075985, #0891b2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-
+    padding: 40px 20px;
     color: white;
 }
 
-.hero-content {
-    max-width: 750px;
-    margin: auto;
-}
-
-.hero-content > span {
-    font-size: 12px;
-
-    letter-spacing: 2px;
-
+.hero-content span {
+    font-size: 14px;
+    letter-spacing: 3px;
     font-weight: bold;
-
-    opacity: 0.9;
 }
 
-.hero h1 {
+.hero-content h1 {
     font-size: 42px;
-
-    margin: 15px 0;
+    margin: 18px 0;
 }
 
-.hero p {
-    font-size: 16px;
-
+.hero-content p {
+    font-size: 17px;
     line-height: 1.7;
-
-    opacity: 0.9;
 }
 
-
-/* =========================
+/* =====================================
    DOCTORS SECTION
-========================= */
+===================================== */
 
 .doctors-section {
-    width: 92%;
-    max-width: 1250px;
-
-    margin: 65px auto;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
 }
 
 .section-title {
     text-align: center;
-
-    margin-bottom: 45px;
+    margin-bottom: 40px;
 }
 
 .section-title p {
-    color: #087f8c;
-
-    font-size: 12px;
-
+    color: #0891b2;
     font-weight: bold;
-
     letter-spacing: 2px;
-
-    margin-bottom: 10px;
 }
 
 .section-title h2 {
     font-size: 32px;
-
-    margin-bottom: 12px;
+    color: #075985;
+    margin: 12px 0;
 }
 
 .section-title span {
-    color: #718096;
-
-    font-size: 14px;
+    color: #64748b;
 }
 
-
-/* =========================
+/* =====================================
    DOCTOR GRID
-========================= */
+===================================== */
 
 .doctor-grid {
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
 }
-
-
-/* =========================
-   DOCTOR CARD
-========================= */
 
 .doctor-card {
     background: white;
-
-    border-radius: 18px;
-
+    border-radius: 15px;
     overflow: hidden;
-
-    border: 1px solid #e1ebef;
-
-    box-shadow: 0 8px 25px rgba(15, 70, 90, 0.07);
-
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
     transition: 0.3s;
 }
 
 .doctor-card:hover {
-    transform: translateY(-8px);
-
-    box-shadow: 0 18px 35px rgba(8, 127, 140, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
 }
 
-
-/* =========================
+/* =====================================
    DOCTOR HEADER
-========================= */
+===================================== */
 
 .doctor-header {
-    height: 155px;
-
-    background: linear-gradient(
-        135deg,
-        #e7f8f9,
-        #edf7fc
-    );
-
+    background: #e0f2fe;
+    padding: 25px;
     display: flex;
-
     align-items: center;
-    justify-content: center;
-
-    position: relative;
+    justify-content: space-between;
 }
 
 .doctor-avatar {
-    width: 95px;
-    height: 95px;
-
+    width: 65px;
+    height: 65px;
+    background: #bae6fd;
     border-radius: 50%;
-
-    background: white;
-
     display: flex;
-
-    align-items: center;
     justify-content: center;
-
-    font-size: 50px;
-
-    box-shadow:
-        0 7px 20px rgba(8, 127, 140, 0.13);
+    align-items: center;
+    font-size: 35px;
 }
 
-
-/* =========================
-   STATUS
-========================= */
+.doctor-avatar.female {
+    background: #fce7f3;
+}
 
 .status {
-    position: absolute;
-
-    top: 14px;
-    right: 14px;
-
-    padding: 7px 11px;
-
-    background: white;
-
-    color: #0c9b67;
-
-    border-radius: 20px;
-
-    font-size: 10px;
-
+    color: #15803d;
+    font-size: 13px;
     font-weight: bold;
-
-    box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.07);
 }
 
-
-/* =========================
-   DOCTOR INFO
-========================= */
+/* =====================================
+   DOCTOR INFORMATION
+===================================== */
 
 .doctor-info {
-    padding: 26px;
+    padding: 25px;
 }
 
 .doctor-info h3 {
+    color: #075985;
     font-size: 21px;
-
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 }
 
 .specialization {
-    color: #087f8c;
-
-    font-size: 14px;
-
+    color: #0891b2;
     font-weight: bold;
-
-    margin-bottom: 20px;
-}
-
-
-/* =========================
-   DOCTOR DETAILS
-========================= */
-
-.doctor-details {
-    border-top: 1px solid #edf1f3;
-
-    padding: 15px 0;
+    margin-bottom: 18px;
 }
 
 .doctor-details p {
     color: #64748b;
-
-    font-size: 13px;
-
-    padding: 6px 0;
-
-    line-height: 1.4;
+    font-size: 14px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
 }
 
-
-/* =========================
-   BOOK BUTTON
-========================= */
+/* =====================================
+   BUTTONS
+===================================== */
 
 .book-btn {
     display: block;
-
     text-align: center;
-
     text-decoration: none;
-
-    margin-top: 20px;
-
-    padding: 13px;
-
-    border-radius: 9px;
-
-    background: linear-gradient(
-        135deg,
-        #087f8c,
-        #075985
-    );
-
+    background: linear-gradient(135deg, #0891b2, #075985);
     color: white;
-
-    font-size: 13px;
-
-    font-weight: bold;
-
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 18px;
+    font-weight: 600;
     transition: 0.3s;
 }
 
 .book-btn:hover {
-    transform: translateY(-2px);
-
-    box-shadow:
-        0 8px 18px rgba(8, 127, 140, 0.25);
+    background: #075985;
 }
 
+/* =====================================
+   DELETE BUTTON
+===================================== */
 
-/* =========================
+.doctor-info form {
+    margin-top: 12px;
+}
+
+.doctor-info form button {
+    width: 100%;
+    padding: 12px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.doctor-info form button:hover {
+    background: #991b1b;
+}
+
+/* =====================================
+   ADD DOCTOR FORM
+===================================== */
+
+.doctors-section form {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.doctors-section form input,
+.doctors-section form select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+.doctors-section form input:focus,
+.doctors-section form select:focus {
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8,145,178,0.12);
+}
+
+.doctors-section form button {
+    padding: 14px;
+    background: linear-gradient(135deg, #0891b2, #075985);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.doctors-section form button:hover {
+    background: #075985;
+}
+
+/* =====================================
    CONTACT SECTION
-========================= */
+===================================== */
 
 .contact-section {
-    margin-top: 70px;
-
-    padding: 60px 7%;
-
-    background: #eaf7f9;
+    background: white;
+    padding: 55px 25px;
 }
 
 .contact-title {
     text-align: center;
-
     margin-bottom: 35px;
 }
 
 .contact-title p {
-    color: #087f8c;
-
-    font-size: 11px;
-
+    color: #0891b2;
     font-weight: bold;
-
-    letter-spacing: 2px;
-
-    margin-bottom: 8px;
 }
 
 .contact-title h2 {
+    color: #075985;
     font-size: 30px;
-
-    margin-bottom: 10px;
+    margin: 12px 0;
 }
-
-.contact-title span {
-    color: #718096;
-
-    font-size: 14px;
-}
-
-
-/* =========================
-   CONTACT GRID
-========================= */
 
 .contact-grid {
     max-width: 1100px;
-
     margin: auto;
-
     display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
 
-
-/* =========================
-   CONTACT BOX
-========================= */
-
 .contact-box {
-    background: white;
-
-    padding: 22px;
-
-    border-radius: 13px;
-
+    background: #f1f5f9;
+    padding: 25px;
+    border-radius: 12px;
     display: flex;
-
     align-items: center;
-
     gap: 15px;
-
-    box-shadow:
-        0 5px 18px rgba(15, 70, 90, 0.07);
-
-    transition: 0.3s;
 }
-
-.contact-box:hover {
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 10px 25px rgba(15, 70, 90, 0.12);
-}
-
-
-/* =========================
-   CONTACT ICON
-========================= */
 
 .contact-icon {
-    width: 48px;
-    height: 48px;
-
-    min-width: 48px;
-
-    background: #e2f7f8;
-
-    border-radius: 50%;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    font-size: 21px;
+    font-size: 30px;
 }
 
 .contact-box h3 {
-    font-size: 15px;
-
-    margin-bottom: 5px;
+    color: #075985;
+    margin-bottom: 8px;
 }
 
 .contact-box p {
-    font-size: 13px;
-
     color: #64748b;
+    overflow-wrap: anywhere;
 }
 
-
-/* =========================
+/* =====================================
    FOOTER
-========================= */
+===================================== */
 
 footer {
-    background: #123b50;
-
+    background: #0f172a;
     color: white;
+    padding: 45px 25px 20px;
 }
 
 .footer-content {
     max-width: 1100px;
-
     margin: auto;
-
-    padding: 45px 20px;
-
     display: grid;
-
-    grid-template-columns: 2fr 1fr 1fr;
-
-    gap: 50px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 35px;
 }
 
-.footer-content h2 {
-    margin-bottom: 10px;
+.footer-content h2,
+.footer-content h3 {
+    margin-bottom: 15px;
 }
 
 .footer-content p {
-    color: #b8cbd4;
-
-    font-size: 13px;
-
+    color: #cbd5e1;
     line-height: 1.7;
-
-    max-width: 330px;
-}
-
-.footer-content h3 {
-    font-size: 15px;
-
-    margin-bottom: 12px;
 }
 
 .footer-content a {
     display: block;
-
-    color: #b8cbd4;
-
+    color: #cbd5e1;
     text-decoration: none;
-
-    font-size: 13px;
-
-    margin-bottom: 9px;
-
-    transition: 0.3s;
+    margin: 12px 0;
 }
 
 .footer-content a:hover {
     color: white;
 }
 
-
-/* =========================
-   COPYRIGHT
-========================= */
-
 .copyright {
     text-align: center;
-
-    padding: 17px;
-
-    background: #0c2f40;
-
-    color: #b8cbd4;
-
-    font-size: 12px;
+    border-top: 1px solid #334155;
+    margin-top: 35px;
+    padding-top: 20px;
+    color: #cbd5e1;
 }
 
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
-/* =========================
-   RESPONSIVE - TABLET
-========================= */
-
-@media (max-width: 1000px) {
-
-    .doctor-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* =========================
-   RESPONSIVE - MOBILE
-========================= */
-
-@media (max-width: 650px) {
+@media (max-width: 600px) {
 
     .navbar {
-        padding: 0 20px;
-    }
-
-    .logo {
-        font-size: 19px;
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
     }
 
     .nav-links {
-        gap: 5px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
-    .nav-links a {
-        padding: 8px 10px;
-
-        font-size: 11px;
-    }
-
-    .hero {
-        padding: 50px 20px;
-    }
-
-    .hero h1 {
+    .hero-content h1 {
         font-size: 30px;
     }
 
-    .hero p {
-        font-size: 14px;
+    .section-title h2 {
+        font-size: 26px;
     }
 
     .doctors-section {
-        width: 92%;
-
-        margin: 45px auto;
+        padding: 15px;
     }
 
-    .section-title h2 {
-        font-size: 27px;
+    .doctors-section form {
+        padding: 20px;
     }
 
     .doctor-grid {
         grid-template-columns: 1fr;
     }
-
-    .doctor-info {
-        padding: 22px;
-    }
-
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr;
-
-        gap: 30px;
-    }
-
 }

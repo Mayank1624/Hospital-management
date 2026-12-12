@@ -1,42 +1,67 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Billing</title>
-    <link rel="stylesheet" href="css/style9.css">
+    <link rel="stylesheet" th:href="@{/css/style9.css}">
 </head>
+
 <body>
 
-<nav>
-    <h2>💰 Billing</h2>
-    <a href="/patient-dashboard">Dashboard</a>
-</nav>
+    <nav>
+        <h2>💰 Billing</h2>
+        <a href="/patient-dashboard">Dashboard</a>
+    </nav>
 
-<div class="container">
-    <table>
-        <tr>
-            <th>Bill ID</th>
-            <th>Service</th>
-            <th>Amount</th>
-            <th>Status</th>
-        </tr>
-        <tr>
-            <td>1001</td>
-            <td>Doctor Consultation</td>
-            <td>₹500</td>
-            <td>Paid</td>
-        </tr>
-        <tr>
-            <td>1002</td>
-            <td>Medical Test</td>
-            <td>₹800</td>
-            <td>Pending</td>
-        </tr>
-    </table>
-</div>
+    <div class="container">
+
+        <p style="color: #b45309;">
+            Demo Payment Only – No real money will be charged.
+        </p>
+
+        <table>
+            <tr>
+                <th>Bill ID</th>
+                <th>Service</th>
+                <th>Amount</th>
+                <th>Bill Date</th>
+                <th>Status</th>
+                <th>Payment Mode</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="bill : ${bills}">
+                <td th:text="${bill.id}"></td>
+                <td th:text="${bill.service}"></td>
+                <td th:text="|₹${bill.amount}|"></td>
+                <td th:text="${bill.billDate}"></td>
+                <td th:text="${bill.status}"></td>
+                <td th:text="${bill.paymentMode != null ? bill.paymentMode : '-'}"></td>
+
+                <td>
+                    <form th:if="${bill.status == 'Pending'}"
+                          th:action="@{/demo-pay/{id}(id=${bill.id})}"
+                          method="post">
+
+                        <button type="submit">Demo Pay Now</button>
+                    </form>
+
+                    <span th:if="${bill.status != 'Pending'}">
+                        Completed
+                    </span>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(bills)}">
+                <td colspan="7">No bills available</td>
+            </tr>
+
+        </table>
+
+    </div>
 
 </body>
 </html>
-
