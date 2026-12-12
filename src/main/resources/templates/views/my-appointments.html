@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Appointments</title>
-    <link rel="stylesheet" href="css/style11.css">
+    <link rel="stylesheet" href="/css/style11.css">
 </head>
 <body>
 
@@ -23,19 +23,17 @@
             <th>Time</th>
             <th>Status</th>
         </tr>
-        <tr>
-            <td>Dr. Rahul Sharma</td>
-            <td>Cardiology</td>
-            <td>15 Sep 2026</td>
-            <td>10:30 AM</td>
-            <td>Confirmed</td>
+
+        <tr th:each="appointment : ${appointments}">
+            <td th:text="${appointment.doctorName}"></td>
+            <td th:text="${appointment.department}"></td>
+            <td th:text="${appointment.appointmentDate}"></td>
+            <td th:text="${appointment.appointmentTime}"></td>
+            <td th:text="${appointment.status}"></td>
         </tr>
-        <tr>
-            <td>Dr. Priya Singh</td>
-            <td>Dermatology</td>
-            <td>18 Sep 2026</td>
-            <td>12:00 PM</td>
-            <td>Pending</td>
+
+        <tr th:if="${#lists.isEmpty(appointments)}">
+            <td colspan="5">No appointments booked yet.</td>
         </tr>
     </table>
 </div>

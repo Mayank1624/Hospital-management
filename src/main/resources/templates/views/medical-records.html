@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Medical Records</title>
-    <link rel="stylesheet" href="css/style7.css">
+    <link rel="stylesheet" href="/css/style7.css">
 </head>
 <body>
 
@@ -15,13 +15,35 @@
 </nav>
 
 <div class="container">
-    <div class="card">
-        <h3>Patient: Mayank</h3>
-        <p><b>Doctor:</b> Dr. Rahul Sharma</p>
-        <p><b>Diagnosis:</b> General Checkup</p>
-        <p><b>Date:</b> 10 Sep 2026</p>
-        <p><b>Notes:</b> Regular health checkup.</p>
+
+    <div class="card" th:each="record : ${records}">
+  
+        <h3>
+            Patient:
+            <span th:text="${record.patient.name}"></span>
+        </h3>
+
+        <p><b>Doctor:</b>
+            <span th:text="${record.doctorName}"></span>
+        </p>
+
+        <p><b>Diagnosis:</b>
+            <span th:text="${record.diagnosis}"></span>
+        </p>
+
+        <p><b>Date:</b>
+            <span th:text="${record.recordDate}"></span>
+        </p>
+
+        <p><b>Notes:</b>
+            <span th:text="${record.notes}"></span>
+        </p>
     </div>
+
+    <div class="card" th:if="${#lists.isEmpty(records)}">
+        <p>No medical records available yet.</p>
+    </div>
+
 </div>
 
 </body>

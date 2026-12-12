@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Medical Record</title>
+
+    <link rel="stylesheet" th:href="@{/css/add-record.css}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>🏥 Hospital Management</h2>
+        <a href="/doctor-dashboard">Dashboard</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="form-card">
+
+            <div class="form-heading">
+                <div class="icon">📋</div>
+                <h2>Add Patient Medical Record</h2>
+                <p>Enter patient details and medical information</p>
+            </div>
+
+            <form action="/add-medical-record" method="post">
+
+                <div class="form-group">
+                    <label>Select Patient</label>
+                    <select name="patientId" required>
+                        <option value="">Select Patient</option>
+                        <option th:each="patient : ${patients}"
+                                th:value="${patient.id}"
+                                th:text="${patient.name + ' - ' + patient.email}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" name="doctorName"
+                           placeholder="Enter doctor name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Diagnosis</label>
+                    <input type="text" name="diagnosis"
+                           placeholder="Enter diagnosis" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Record Date</label>
+                    <input type="date" name="recordDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Medical Notes</label>
+                    <textarea name="notes"
+                              placeholder="Enter medical notes..."
+                              required></textarea>
+                </div>
+
+                <button type="submit">Save Medical Record</button>
+
+            </form>
+
+            <a class="back-link" href="/doctor-dashboard">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

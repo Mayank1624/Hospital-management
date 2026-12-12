@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Appointment</title>
-    <link rel="stylesheet" href="css/style5.css">
+    <link rel="stylesheet" href="/css/style5.css">
 </head>
 <body>
 
@@ -17,52 +17,55 @@
 <div class="form-container">
     <h2>Book Appointment</h2>
 
-    <form onsubmit="bookAppointment(event)">
+    <form method="post" action="/appointment">
+
         <label>Patient Name</label>
-        <input type="text" placeholder="Enter patient name">
+     <input type="text"
+       th:value="${patientName}"
+       readonly>
 
         <label>Select Department</label>
-        <select>
-            <option>Cardiology</option>
-            <option>Dermatology</option>
-            <option>General Medicine</option>
+        <select name="department" required>
+            <option value="">Select Department</option>
+            <option value="Cardiology">Cardiology</option>
+            <option value="Dermatology">Dermatology</option>
+            <option value="General Medicine">General Medicine</option>
         </select>
 
         <label>Select Doctor</label>
-        <select>
-            <option>Dr. Rahul Sharma</option>
-            <option>Dr. Priya Singh</option>
-            <option>Dr. Amit Verma</option>
+        <select name="doctorName" required>
+            <option value="">Select Doctor</option>
+            <option value="Dr. Rahul Sharma">Dr. Rahul Sharma</option>
+            <option value="Dr. Priya Singh">Dr. Priya Singh</option>
+            <option value="Dr. Amit Verma">Dr. Amit Verma</option>
         </select>
 
         <label>Date</label>
-        <input type="date">
+        <input type="date"
+               name="appointmentDate"
+               id="appointmentDate"
+               required>
 
         <label>Time</label>
-        <input type="time">
+        <input type="time"
+               name="appointmentTime"
+               required>
 
         <button type="submit">Book Appointment</button>
     </form>
 </div>
 
 <script>
-function bookAppointment(event) {
-    event.preventDefault();
+    // Past dates ko select karne se rokna
+    const dateInput = document.getElementById("appointmentDate");
 
-    let patientName = document.querySelector('input[type="text"]').value;
-    let date = document.querySelector('input[type="date"]').value;
-    let time = document.querySelector('input[type="time"]').value;
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
 
-    if (patientName === "" || date === "" || time === "") {
-        alert("Please fill all details");
-        return;
-    }
-
-    alert("Appointment booked successfully!");
-
-    window.location.href = "patient-dashboard.html";
-}
+    dateInput.min = `${year}-${month}-${day}`;
 </script>
+
 </body>
 </html>
-
