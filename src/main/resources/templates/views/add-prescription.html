@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Prescription</title>
+    <link rel="stylesheet" href="/css/add-prescription.css">
+</head>
+<body>
+
+    <h2>Add Prescription</h2>
+
+    <form action="/add-prescription" method="post">
+
+        <label>Select Patient</label>
+        <select name="patientId" required>
+            <option value="">Select Patient</option>
+            <option th:each="patient : ${patients}"
+                    th:value="${patient.id}"
+                    th:text="${patient.name}">
+            </option>
+        </select>
+
+        <br><br>
+
+        <label>Medicine</label>
+        <input type="text" name="medicine" required>
+
+        <br><br>
+
+        <label>Dosage</label>
+        <input type="text" name="dosage" required>
+
+        <br><br>
+
+        <label>Duration</label>
+        <input type="text" name="duration" required>
+
+        <br><br>
+
+        <label>Instructions</label>
+        <textarea name="instructions"></textarea>
+
+        <br><br>
+
+        <button type="submit">Save Prescription</button>
+
+    </form>
+
+    <a href="/doctor-dashboard">Back to Dashboard</a>
+
+</body>
+</html>

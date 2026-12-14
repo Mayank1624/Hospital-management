@@ -3,17 +3,68 @@
    PATIENT DASHBOARD DESIGN
 ========================= */
 
-body:has(.cards) {
-    background: #f5f9fc;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-/* Dashboard Container */
+body {
+    background: #f5f9fc;
+    min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR DESIGN
+========================= */
+
+nav {
+    background: linear-gradient(135deg, #075985, #0891b2);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+nav h2 {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* LOGOUT BUTTON */
+
+nav .logout-btn {
+    display: inline-block;
+    background: #ef4444;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #ef4444;
+    transition: all 0.3s ease;
+}
+
+nav .logout-btn:hover {
+    background: white;
+    color: #ef4444;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* =========================
+   DASHBOARD CONTAINER
+========================= */
 
 .container {
     padding: 60px 7%;
 }
 
-/* Welcome Heading */
+/* WELCOME HEADING */
 
 .container h1 {
     text-align: center;
@@ -22,7 +73,9 @@ body:has(.cards) {
     margin-bottom: 45px;
 }
 
-/* Dashboard Grid */
+/* =========================
+   DASHBOARD GRID
+========================= */
 
 .container .cards {
     display: grid;
@@ -30,7 +83,7 @@ body:has(.cards) {
     gap: 28px;
 }
 
-/* Patient Cards */
+/* PATIENT CARDS */
 
 .container .card {
     background: white;
@@ -39,10 +92,10 @@ body:has(.cards) {
     text-align: center;
     border: 1px solid #e2edf2;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
-/* Hover Effect */
+/* HOVER EFFECT */
 
 .container .card:hover {
     transform: translateY(-8px);
@@ -50,7 +103,7 @@ body:has(.cards) {
     border-color: #087f8c;
 }
 
-/* Card Heading */
+/* CARD HEADING */
 
 .container .card h3 {
     font-size: 22px;
@@ -58,7 +111,7 @@ body:has(.cards) {
     margin-bottom: 18px;
 }
 
-/* Description */
+/* DESCRIPTION */
 
 .container .card p {
     color: #64748b;
@@ -67,7 +120,7 @@ body:has(.cards) {
     margin-bottom: 20px;
 }
 
-/* Buttons */
+/* CARD BUTTONS */
 
 .container .card .btn {
     display: inline-block;
@@ -77,28 +130,62 @@ body:has(.cards) {
     border-radius: 8px;
     text-decoration: none;
     font-weight: bold;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .container .card .btn:hover {
     background: #065f6b;
     transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(8, 127, 140, 0.2);
 }
 
-/* Mobile Responsive */
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .container .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
 
 @media (max-width: 768px) {
 
+    nav {
+        padding: 16px 5%;
+    }
+
+    nav h2 {
+        font-size: 19px;
+    }
+
+    nav .logout-btn {
+        padding: 9px 16px;
+        font-size: 14px;
+    }
+
     .container {
-        padding: 40px 25px;
+        padding: 40px 20px;
     }
 
     .container h1 {
-        font-size: 30px;
+        font-size: 28px;
+        margin-bottom: 30px;
     }
 
     .container .cards {
         grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .container .card {
+        padding: 28px 20px;
+    }
+
+    .container .card h3 {
+        font-size: 20px;
     }
 
 }

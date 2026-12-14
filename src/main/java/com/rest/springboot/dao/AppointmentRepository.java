@@ -17,6 +17,9 @@ public interface AppointmentRepository
     // Count patient appointments
     long countByPatient_Id(int patientId);
 
+    // Count doctor appointments
+    long countByDoctorNameContainingIgnoreCase(String doctorName);
+
     // Latest 5 appointments
     List<Appointment> findTop5ByOrderByIdDesc();
 }

@@ -1,29 +1,66 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prescription</title>
-    <link rel="stylesheet" href="css/style8.css">
+    <title>My Prescriptions</title>
+    <link rel="stylesheet" href="/css/style8.css">
 </head>
+
 <body>
 
 <nav>
-    <h2>💊 Prescription</h2>
+    <h2>💊 My Prescriptions</h2>
     <a href="/patient-dashboard">Dashboard</a>
 </nav>
 
 <div class="container">
-    <div class="card">
-        <h3>Prescription</h3>
-        <p><b>Doctor:</b> Dr. Rahul Sharma</p>
-        <p><b>Medicine:</b> Medicine A</p>
-        <p><b>Dosage:</b> 1 tablet twice daily</p>
-        <p><b>Duration:</b> 5 Days</p>
+
+    <h2>My Prescriptions</h2>
+
+    <div th:if="${#lists.isEmpty(prescriptions)}">
+        <p>No prescriptions available.</p>
     </div>
+
+    <div class="card" th:each="prescription : ${prescriptions}">
+
+        <h3>Prescription Details</h3>
+
+        <p>
+            <b>Doctor:</b>
+            <span th:text="${prescription.doctorName}"></span>
+        </p>
+
+        <p>
+            <b>Medicine:</b>
+            <span th:text="${prescription.medicine}"></span>
+        </p>
+
+        <p>
+            <b>Dosage:</b>
+            <span th:text="${prescription.dosage}"></span>
+        </p>
+
+        <p>
+            <b>Duration:</b>
+            <span th:text="${prescription.duration}"></span>
+        </p>
+
+        <p>
+            <b>Date:</b>
+            <span th:text="${prescription.prescriptionDate}"></span>
+        </p>
+
+        <p>
+            <b>Instructions:</b>
+            <span th:text="${prescription.instructions}"></span>
+        </p>
+
+    </div>
+
 </div>
 
 </body>
 </html>
-

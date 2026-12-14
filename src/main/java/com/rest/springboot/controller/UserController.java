@@ -1,4 +1,3 @@
-
 package com.rest.springboot.controller;
 
 import java.util.List;
@@ -8,12 +7,14 @@ import com.rest.springboot.dao.UserRepository;
 import com.rest.springboot.dao.AppointmentRepository;
 import com.rest.springboot.dao.MedicalRecordRepository;
 import com.rest.springboot.dao.DepartmentRepository;
+import com.rest.springboot.dao.PrescriptionRepository;
 
 import com.rest.springboot.entity.Billing;
 import com.rest.springboot.entity.User;
 import com.rest.springboot.entity.Appointment;
 import com.rest.springboot.entity.MedicalRecord;
 import com.rest.springboot.entity.Department;
+import com.rest.springboot.entity.Prescription;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,6 +31,7 @@ public class UserController {
     private final MedicalRecordRepository medicalRecordRepository;
     private final BillingRepository billingRepository;
     private final DepartmentRepository departmentRepository;
+    private final PrescriptionRepository prescriptionRepository;
 
     private final BCryptPasswordEncoder passwordEncoder =
             new BCryptPasswordEncoder();
@@ -39,13 +41,16 @@ public class UserController {
             AppointmentRepository appointmentRepository,
             MedicalRecordRepository medicalRecordRepository,
             BillingRepository billingRepository,
-            DepartmentRepository departmentRepository) {
+            DepartmentRepository departmentRepository,
+            PrescriptionRepository prescriptionRepository){
+    		
 
         this.userRepository = userRepository;
         this.appointmentRepository = appointmentRepository;
         this.medicalRecordRepository = medicalRecordRepository;
         this.billingRepository = billingRepository;
         this.departmentRepository = departmentRepository;
+        this.prescriptionRepository = prescriptionRepository;
     }
 
     // HOME
@@ -59,7 +64,6 @@ public class UserController {
      "/index",
      "/login",
      "/patient-dashboard",
-     "/prescription",
      "/profile",
      "/register"
  })
@@ -115,7 +119,11 @@ public String doctorAppointments(
 
   Integer doctorId = (Integer) request.getSession()
           .getAttribute("loggedInUser");
-
+  if (doctorId == null) {
+	    request.getSession().invalidate();
+	    return "redirect:/login";
+	}
+  
   User doctor = userRepository.findById(doctorId)
           .orElse(null);
 
@@ -133,26 +141,92 @@ public String doctorAppointments(
   return "views/doctor-appointments";
 }
 
-//DOCTOR DASHBOARD WITH LIVE STATISTICS
+//DOCTOR DASHBOARD WITH DOCTOR-WISE STATISTICS
 @GetMapping("/doctor-dashboard")
 public String doctorDashboard(
-      HttpServletRequest request,
-      Model model) {
+     HttpServletRequest request,
+     Model model) {
 
-  if (!isDoctor(request)) {
-      return "redirect:/login";
-  }
+ if (!isDoctor(request)) {
+     return "redirect:/login";
+ }
 
-  long totalPatients =
-          userRepository.findByRoleIgnoreCase("Patient").size();
+ Integer doctorId = (Integer) request.getSession()
+         .getAttribute("loggedInUser");
 
-  long totalAppointments =
-          appointmentRepository.count();
+ if (doctorId == null) {
+     request.getSession().invalidate();
+     return "redirect:/login";
+ }
 
-  model.addAttribute("totalPatients", totalPatients);
-  model.addAttribute("totalAppointments", totalAppointments);
+ User doctor = userRepository.findById(doctorId)
+         .orElse(null);
 
-  return "views/doctor-dashboard";
+ if (doctor == null) {
+     request.getSession().invalidate();
+     return "redirect:/login";
+ }
+
+ long totalAppointments =
+         appointmentRepository
+         .countByDoctorNameContainingIgnoreCase(doctor.getName());
+
+ long totalPatients =
+         appointmentRepository
+         .findByDoctorNameContainingIgnoreCase(doctor.getName())
+         .stream()
+         .filter(a -> a.getPatient() != null)
+         .map(a -> a.getPatient().getId())
+         .distinct()
+         .count();
+
+ model.addAttribute("totalPatients", totalPatients);
+ model.addAttribute("totalAppointments", totalAppointments);
+ model.addAttribute("doctorName", doctor.getName());
+ return "views/doctor-dashboard";
+}
+//DOCTOR'S PATIENT LIST
+@GetMapping("/doctor-patients")
+public String doctorPatients(
+     HttpServletRequest request,
+     Model model) {
+
+ if (!isDoctor(request)) {
+     return "redirect:/login";
+ }
+
+ Integer doctorId = (Integer) request.getSession()
+         .getAttribute("loggedInUser");
+
+ if (doctorId == null) {
+     return "redirect:/login";
+ }
+
+ User doctor = userRepository.findById(doctorId)
+         .orElse(null);
+
+ if (doctor == null) {
+     return "redirect:/login";
+ }
+
+ List<User> patients = appointmentRepository
+	        .findByDoctorNameContainingIgnoreCase(doctor.getName())
+	        .stream()
+	        .filter(a -> a.getPatient() != null)
+	        .map(a -> a.getPatient())
+	        .collect(java.util.stream.Collectors.toMap(
+	                User::getId,
+	                p -> p,
+	                (first, second) -> first,
+	                java.util.LinkedHashMap::new
+	        ))
+	        .values()
+	        .stream()
+	        .toList();
+
+ model.addAttribute("patients", patients);
+
+ return "views/doctor-patients";
 }
     // SHOW DEPARTMENTS
     @GetMapping("/departments")
@@ -756,7 +830,80 @@ public String doctorDashboard(
 
         return "views/my-appointments";
     }
+ // ADD PRESCRIPTION PAGE
+    @GetMapping("/add-prescription")
+    public String showAddPrescription(
+            HttpServletRequest request, Model model) {
 
+        if (!isDoctor(request)) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("patients",
+                userRepository.findByRoleIgnoreCase("Patient"));
+
+        return "views/add-prescription";
+    }
+
+    // SAVE PRESCRIPTION
+    @PostMapping("/add-prescription")
+    public String savePrescription(
+            @RequestParam Integer patientId,
+            @RequestParam String medicine,
+            @RequestParam String dosage,
+            @RequestParam String duration,
+            @RequestParam(required = false) String instructions,
+            HttpServletRequest request) {
+
+        if (!isDoctor(request)) {
+            return "redirect:/login";
+        }
+
+        Integer doctorId = (Integer) request.getSession()
+                .getAttribute("loggedInUser");
+
+        User doctor = userRepository.findById(doctorId).orElse(null);
+        User patient = userRepository.findById(patientId).orElse(null);
+
+        if (doctor == null || patient == null
+                || !"Patient".equalsIgnoreCase(patient.getRole())) {
+            return "redirect:/add-prescription";
+        }
+
+        Prescription prescription = new Prescription();
+
+        prescription.setPatient(patient);
+        prescription.setDoctorName(doctor.getName());
+        prescription.setMedicine(medicine);
+        prescription.setDosage(dosage);
+        prescription.setDuration(duration);
+        prescription.setInstructions(instructions);
+        prescription.setPrescriptionDate(java.time.LocalDate.now());
+
+        prescriptionRepository.save(prescription);
+
+        return "redirect:/doctor-dashboard";
+    }
+ // PATIENT PRESCRIPTIONS
+    @GetMapping("/prescription")
+    public String showPrescriptions(
+            HttpServletRequest request, Model model) {
+
+        Integer patientId = (Integer) request.getSession()
+                .getAttribute("loggedInUser");
+
+        if (patientId == null || !isPatient(request)) {
+            return "redirect:/login";
+        }
+
+        List<Prescription> prescriptions =
+                prescriptionRepository.findByPatient_Id(patientId);
+
+        model.addAttribute("prescriptions", prescriptions);
+
+        return "views/prescription";
+    }
+    
     // MEDICAL RECORDS
     @GetMapping("/medical-records")
     public String medicalRecords(

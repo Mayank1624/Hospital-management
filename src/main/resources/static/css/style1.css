@@ -1,12 +1,71 @@
 
 /* =========================
-   LOGIN PAGE DESIGN
+   GLOBAL DESIGN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   LOGIN PAGE BACKGROUND
+========================= */
+
+body:has(.form-container) {
+    background: linear-gradient(
+        135deg,
+        #e0f7fa,
+        #f8fcff
+    );
+    min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR DESIGN
+========================= */
+
+nav {
+    background: linear-gradient(135deg, #075985, #087f8c);
+    padding: 18px 55px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+.logo h2 {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.logo a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.logo a:hover {
+    background: white;
+    color: #075985;
+}
+
+/* =========================
+   LOGIN FORM DESIGN
 ========================= */
 
 .form-container {
     width: 420px;
     max-width: 90%;
-    margin: 70px auto;
+    margin: 55px auto;
     padding: 40px;
     background: white;
     border-radius: 18px;
@@ -85,24 +144,22 @@
     text-decoration: underline;
 }
 
-/* Login page background */
-
-body:has(.form-container) {
-    background: linear-gradient(
-        135deg,
-        #e0f7fa,
-        #f8fcff
-    );
-    min-height: 100vh;
-}
-
-/* Mobile */
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
 
 @media (max-width: 768px) {
+
+    nav {
+        padding: 18px 22px;
+    }
 
     .form-container {
         margin: 40px auto;
         padding: 28px 22px;
     }
 
+    .logo h2 {
+        font-size: 23px;
+    }
 }

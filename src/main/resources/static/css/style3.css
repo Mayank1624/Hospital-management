@@ -1,45 +1,113 @@
 
-/* =========================
-   DOCTOR DASHBOARD DESIGN
-========================= */
+/* ==============================
+   DOCTOR DASHBOARD - MODERN UI
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
 
 body:has(.cards) {
-    background: #f5f9fc;
+    min-height: 100vh;
+    background: #f1f6fb;
+    color: #263849;
+}
+
+/* Navigation Bar */
+
+nav {
+    background: linear-gradient(135deg, #123b50, #087f8c);
+    color: white;
+    padding: 20px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+nav h2 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+nav button {
+    background: white;
+    color: #087f8c;
+    border: none;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #e0f2f1;
+    transform: translateY(-2px);
+}
+
+/* Main Container */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 55px auto;
 }
 
 /* Dashboard Heading */
 
 .container h1 {
     text-align: center;
-    font-size: 38px;
+    font-size: 36px;
     color: #123b50;
     margin-bottom: 45px;
+    font-weight: 700;
+}
+
+/* Dashboard Grid */
+
+.container .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
 }
 
 /* Dashboard Cards */
 
 .cards .card {
-    text-align: center;
-    padding: 35px 25px;
     background: white;
+    text-align: center;
+    padding: 38px 25px;
     border-radius: 18px;
     border: 1px solid #e2edf2;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(18, 59, 80, 0.07);
+    transition: all 0.3s ease;
 }
 
 .cards .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(8, 127, 140, 0.15);
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(8, 127, 140, 0.15);
     border-color: #087f8c;
 }
 
 /* Card Heading */
 
 .cards .card h3 {
-    font-size: 22px;
+    font-size: 21px;
     color: #123b50;
     margin-bottom: 18px;
+}
+
+/* Card Numbers */
+
+.cards .card h2 {
+    font-size: 38px;
+    color: #087f8c;
+    margin-bottom: 15px;
 }
 
 /* Card Description */
@@ -47,44 +115,57 @@ body:has(.cards) {
 .cards .card p {
     font-size: 15px;
     color: #64748b;
-    line-height: 1.6;
-    margin-bottom: 20px;
+    line-height: 1.7;
+    margin-bottom: 22px;
 }
 
-/* View Button */
+/* Dashboard Buttons */
 
 .cards .card .btn {
     display: inline-block;
-    padding: 12px 30px;
+    padding: 12px 25px;
+    margin: 5px;
     background: #087f8c;
     color: white;
     border-radius: 8px;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 14px;
     transition: 0.3s;
 }
 
 .cards .card .btn:hover {
     background: #065f6b;
+    transform: translateY(-2px);
 }
 
-/* Dashboard Grid */
-
-.container .cards {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-}
-
-/* Mobile */
+/* Responsive Design */
 
 @media (max-width: 768px) {
+    nav {
+        padding: 17px 20px;
+    }
+
+    nav h2 {
+        font-size: 20px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 35px auto;
+    }
 
     .container h1 {
-        font-size: 30px;
+        font-size: 28px;
+        margin-bottom: 30px;
     }
 
     .container .cards {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
+    .cards .card {
+        padding: 28px 18px;
+    }
 }

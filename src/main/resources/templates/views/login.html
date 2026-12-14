@@ -1,42 +1,53 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="stylesheet" href="css/style1.css">
+    <title>HealthCare - Login</title>
+    <link rel="stylesheet" href="/css/style1.css">
 </head>
+
 <body>
 
-<nav>
-    <h2>🏥 HealthCare</h2>
-    <a href="/index">Home</a>
-</nav>
+    <nav class="navbar">
+        <div class="logo">
+            <h2>🏥 HealthCare</h2>
+            <a href="/index">← Home</a>
+        </div>
+    </nav>
 
-<div class="form-container">
-    <h2>Login</h2>
+    <div class="form-container">
 
-  <form action="/login" method="post">
-        <label>Email</label>
-     <input type="email" name="email" placeholder="Enter email" required>
+        <h2>Login</h2>
 
-        <label>Password</label>
-   <input type="password" name="password" placeholder="Enter password" required>
+        <form action="/login" method="post">
 
-        <label>Login As</label>
-      <select name="role" required>
-    <option value="Patient">Patient</option>
-    <option value="Doctor">Doctor</option>
-    <option value="Admin">Admin</option>
-</select>
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter email" required>
 
-        <button type="submit">Login</button>
-    </form>
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter password" required>
 
-    <p>Don't have an account? <a href="register.html">Register</a></p>
-</div>
+            <label>Login As</label>
+            <select name="role" required>
+                <option value="Patient">Patient</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Admin">Admin</option>
+            </select>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Don't have an account?
+            <a href="/register">Register</a>
+        </p>
+
+    </div>
 
 </body>
 </html>
-

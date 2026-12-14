@@ -20,7 +20,7 @@
 
 <div class="container">
 
-    <h1>Welcome Doctor 👋</h1>
+    <h1>Welcome, <span th:text="${doctorName}">Doctor</span> 👋</h1>
 
     <div class="cards">
 
@@ -35,13 +35,14 @@
             <h3>🧑‍🤝‍🧑 Total Patients</h3>
             <h2 th:text="${totalPatients}">0</h2>
             <p>Registered patients in the system.</p>
-            <a class="btn" href="/generate-bill">Generate Bill</a>
+            <a class="btn" href="/doctor-patients">View Patients</a>
+<a class="btn" href="/generate-bill">Generate Bill</a>
         </div>
 
         <div class="card">
             <h3>💊 Prescriptions</h3>
             <p>Create and manage patient prescriptions.</p>
-            <a class="btn" href="/prescription">View</a>
+       <a class="btn" href="/add-prescription">Add Prescription</a>
         </div>
 
         <div class="card">
