@@ -162,6 +162,23 @@ public class UserController {
                 return "redirect:/login";
         }
     }
+ // SHOW PATIENTS
+    @GetMapping("/patients")
+    public String showPatients(
+            HttpServletRequest request,
+            Model model) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        List<User> patients =
+                userRepository.findByRoleIgnoreCase("Patient");
+
+        model.addAttribute("patients", patients);
+
+        return "views/patients";
+    }
 
     // SHOW DOCTORS
     @GetMapping("/doctors")

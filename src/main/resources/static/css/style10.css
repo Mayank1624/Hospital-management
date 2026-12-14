@@ -8,13 +8,11 @@ body:has(.cards) {
 }
 
 /* Admin Container */
-
 .container {
     padding: 60px 7%;
 }
 
 /* Welcome Heading */
-
 .container h1 {
     text-align: center;
     font-size: 38px;
@@ -23,7 +21,6 @@ body:has(.cards) {
 }
 
 /* Dashboard Grid */
-
 .container .cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -33,7 +30,6 @@ body:has(.cards) {
 }
 
 /* Admin Cards */
-
 .container .card {
     background: white;
     padding: 35px 30px;
@@ -45,7 +41,6 @@ body:has(.cards) {
 }
 
 /* Hover */
-
 .container .card:hover {
     transform: translateY(-8px);
     box-shadow: 0 12px 30px rgba(8, 127, 140, 0.15);
@@ -53,7 +48,6 @@ body:has(.cards) {
 }
 
 /* Card Heading */
-
 .container .card h3 {
     font-size: 23px;
     color: #123b50;
@@ -61,7 +55,6 @@ body:has(.cards) {
 }
 
 /* Description */
-
 .container .card p {
     font-size: 15px;
     color: #64748b;
@@ -70,7 +63,6 @@ body:has(.cards) {
 }
 
 /* Manage Buttons */
-
 .container .card .btn {
     display: inline-block;
     background: #087f8c;
@@ -87,8 +79,22 @@ body:has(.cards) {
     transform: translateY(-2px);
 }
 
-/* Mobile */
+/* Logout Button */
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
 
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+/* Mobile */
 @media (max-width: 768px) {
 
     .container {
@@ -102,5 +108,4 @@ body:has(.cards) {
     .container .cards {
         grid-template-columns: 1fr;
     }
-
 }
