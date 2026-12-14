@@ -1,5 +1,4 @@
 
-
 package com.rest.springboot.dao;
 
 import java.util.List;
@@ -17,6 +16,12 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 
     List<User> findByRoleIgnoreCase(String role);
 
+    // Search patient by name
+    List<User> findByRoleIgnoreCaseAndNameContainingIgnoreCase(
+            String role, String name);
+
+    // Search patient by phone
+    List<User> findByRoleIgnoreCaseAndPhoneContaining(
+            String role, String phone);
+
 }
-
-

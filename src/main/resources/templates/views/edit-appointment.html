@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/edit-appointment.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Edit Appointment</h2>
+
+    <form th:action="@{/appointments/update/{id}(id=${appointment.id})}"
+          method="post">
+
+        <label>Patient Name</label>
+        <input type="text"
+               th:value="${appointment.patient.name}"
+               readonly>
+
+        <label>Department</label>
+        <select name="department" required>
+            <option value="Cardiology"
+                th:selected="${appointment.department == 'Cardiology'}">
+                Cardiology
+            </option>
+            <option value="Dermatology"
+                th:selected="${appointment.department == 'Dermatology'}">
+                Dermatology
+            </option>
+            <option value="General Medicine"
+                th:selected="${appointment.department == 'General Medicine'}">
+                General Medicine
+            </option>
+        </select>
+
+        <label>Doctor Name</label>
+        <input type="text" name="doctorName"
+               th:value="${appointment.doctorName}" required>
+
+        <label>Appointment Date</label>
+        <input type="date" name="appointmentDate"
+               th:value="${appointment.appointmentDate}" required>
+
+        <label>Appointment Time</label>
+        <input type="time" name="appointmentTime"
+               th:value="${appointment.appointmentTime}" required>
+
+        <label>Status</label>
+        <select name="status" required>
+            <option value="BOOKED"
+                th:selected="${appointment.status == 'BOOKED'}">
+                Booked
+            </option>
+            <option value="APPROVED"
+                th:selected="${appointment.status == 'APPROVED'}">
+                Approved
+            </option>
+            <option value="COMPLETED"
+                th:selected="${appointment.status == 'COMPLETED'}">
+                Completed
+            </option>
+            <option value="CANCELLED"
+                th:selected="${appointment.status == 'CANCELLED'}">
+                Cancelled
+            </option>
+        </select>
+
+        <button type="submit">Update Appointment</button>
+
+        <a href="/appointments" class="back-btn">Back</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

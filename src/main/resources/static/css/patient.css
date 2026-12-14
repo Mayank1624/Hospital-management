@@ -7,8 +7,7 @@
 }
 
 body {
-    background: #f1f5f9;
-    color: #1e293b;
+    background: #f4f7fb;
     padding: 30px;
 }
 
@@ -21,91 +20,191 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 25px;
     flex-wrap: wrap;
     gap: 15px;
-    margin-bottom: 30px;
 }
 
-.header h1 {
-    color: #1e3a5f;
-    font-size: 30px;
+h1 {
+    color: #243b55;
 }
 
 .btn {
     display: inline-block;
-    padding: 11px 20px;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
+    padding: 10px 18px;
     border-radius: 6px;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #1d4ed8;
-    transform: translateY(-2px);
+    text-decoration: none;
+    color: white;
+    background: #2563eb;
+    border: none;
+    margin-left: 5px;
+    cursor: pointer;
 }
 
 .logout {
     background: #dc3545;
 }
 
-.logout:hover {
-    background: #b91c1c;
+.logout-form {
+    display: inline;
 }
+
+/* Search Box */
+
+.search-box {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 11px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #2563eb;
+}
+
+.search-btn {
+    padding: 11px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.search-btn:hover {
+    background: #1d4ed8;
+}
+
+.reset-btn {
+    padding: 11px 20px;
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.reset-btn:hover {
+    background: #565e64;
+}
+
+/* Patient Table */
 
 .table-box {
     background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+    border-radius: 10px;
     overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 750px;
+    min-width: 850px;
 }
 
-thead {
-    background: #1e3a5f;
-    color: white;
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
 }
 
 th {
-    padding: 16px;
-    text-align: left;
-    font-size: 14px;
+    background: #243b55;
+    color: white;
 }
 
-td {
-    padding: 15px;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 14px;
-}
-
-tbody tr:hover {
-    background: #eff6ff;
+tr:hover {
+    background: #f1f5f9;
 }
 
 .empty {
     text-align: center;
-    padding: 30px;
-    color: #64748b;
+    padding: 25px;
+    color: #777;
 }
+
+/* Action Buttons */
+
+.action-cell {
+    white-space: nowrap;
+}
+
+.edit-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #198754;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.edit-btn:hover {
+    background: #146c43;
+}
+
+.delete-form {
+    display: inline;
+}
+
+.delete-btn {
+    padding: 8px 15px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+/* Messages */
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.error-message {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.success-message {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+/* Responsive Design */
 
 @media (max-width: 600px) {
     body {
-        padding: 15px;
-    }
-
-    .header h1 {
-        font-size: 23px;
-    }
-
-    .table-box {
         padding: 12px;
+    }
+
+    .header {
+        align-items: flex-start;
     }
 }

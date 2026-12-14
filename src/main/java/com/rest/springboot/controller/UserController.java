@@ -54,22 +54,106 @@ public class UserController {
         return "redirect:/index";
     }
 
-    // STATIC PAGES
-    @GetMapping({
-        "/admin-dashboard",
-        "/doctor-dashboard",
-        "/index",
-        "/login",
-        "/patient-dashboard",
-        "/prescription",
-        "/profile",
-        "/register"
-    })
-    public String pages(HttpServletRequest request) {
-        String path = request.getServletPath();
-        return "views/" + path.substring(1);
-    }
+ // STATIC PAGES
+ @GetMapping({
+     "/index",
+     "/login",
+     "/patient-dashboard",
+     "/prescription",
+     "/profile",
+     "/register"
+ })
+ public String pages(HttpServletRequest request) {
+     String path = request.getServletPath();
+     return "views/" + path.substring(1);
+ }
 
+ // ADMIN DASHBOARD WITH LIVE STATISTICS
+ @GetMapping("/admin-dashboard")
+ public String adminDashboard(
+         HttpServletRequest request,
+         Model model) {
+
+     if (!isAdmin(request)) {
+         return "redirect:/login";
+     }
+
+     long totalPatients =
+             userRepository.findByRoleIgnoreCase("Patient").size();
+
+     long totalDoctors =
+             userRepository.findByRoleIgnoreCase("Doctor").size();
+
+     long totalAppointments =
+             appointmentRepository.count();
+
+     long totalDepartments =
+             departmentRepository.count();
+
+     model.addAttribute("totalPatients", totalPatients);
+     model.addAttribute("totalDoctors", totalDoctors);
+     model.addAttribute("totalAppointments", totalAppointments);
+     model.addAttribute("totalDepartments", totalDepartments);
+  // RECENT 5 APPOINTMENTS
+     List<Appointment> recentAppointments =
+             appointmentRepository.findTop5ByOrderByIdDesc();
+
+     model.addAttribute("recentAppointments", recentAppointments);
+
+     System.out.println("Recent Appointments Count: " + recentAppointments.size());
+     return "views/admin-dashboard";
+ }
+//DOCTOR APPOINTMENTS
+@GetMapping("/doctor-appointments")
+public String doctorAppointments(
+      HttpServletRequest request,
+      Model model) {
+
+  if (!isDoctor(request)) {
+      return "redirect:/login";
+  }
+
+  Integer doctorId = (Integer) request.getSession()
+          .getAttribute("loggedInUser");
+
+  User doctor = userRepository.findById(doctorId)
+          .orElse(null);
+
+  if (doctor == null) {
+      request.getSession().invalidate();
+      return "redirect:/login";
+  }
+
+  List<Appointment> appointments =
+          appointmentRepository
+          .findByDoctorNameContainingIgnoreCase(doctor.getName());
+
+  model.addAttribute("appointments", appointments);
+
+  return "views/doctor-appointments";
+}
+
+//DOCTOR DASHBOARD WITH LIVE STATISTICS
+@GetMapping("/doctor-dashboard")
+public String doctorDashboard(
+      HttpServletRequest request,
+      Model model) {
+
+  if (!isDoctor(request)) {
+      return "redirect:/login";
+  }
+
+  long totalPatients =
+          userRepository.findByRoleIgnoreCase("Patient").size();
+
+  long totalAppointments =
+          appointmentRepository.count();
+
+  model.addAttribute("totalPatients", totalPatients);
+  model.addAttribute("totalAppointments", totalAppointments);
+
+  return "views/doctor-dashboard";
+}
     // SHOW DEPARTMENTS
     @GetMapping("/departments")
     public String showDepartments(Model model) {
@@ -162,9 +246,12 @@ public class UserController {
                 return "redirect:/login";
         }
     }
- // SHOW PATIENTS
+
+
+    // SHOW AND SEARCH PATIENTS
     @GetMapping("/patients")
     public String showPatients(
+            @RequestParam(required = false, defaultValue = "") String keyword,
             HttpServletRequest request,
             Model model) {
 
@@ -172,14 +259,143 @@ public class UserController {
             return "redirect:/login";
         }
 
-        List<User> patients =
-                userRepository.findByRoleIgnoreCase("Patient");
+        List<User> patients;
+
+        if (keyword.trim().isEmpty()) {
+
+            patients = userRepository.findByRoleIgnoreCase("Patient");
+
+        } else {
+
+            patients = new java.util.ArrayList<>();
+
+            patients.addAll(
+                userRepository.findByRoleIgnoreCaseAndNameContainingIgnoreCase(
+                    "Patient", keyword.trim()
+                )
+            );
+
+            for (User patient :
+                    userRepository.findByRoleIgnoreCaseAndPhoneContaining(
+                        "Patient", keyword.trim()
+                    )) {
+
+                if (!patients.contains(patient)) {
+                    patients.add(patient);
+                }
+            }
+        }
 
         model.addAttribute("patients", patients);
+        model.addAttribute("keyword", keyword);
 
         return "views/patients";
     }
 
+
+    // EDIT PATIENT PAGE
+    @GetMapping("/patients/edit/{id}")
+    public String editPatient(
+            @PathVariable Integer id,
+            HttpServletRequest request,
+            Model model) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        User patient = userRepository.findById(id).orElse(null);
+
+        if (patient == null ||
+                !"Patient".equalsIgnoreCase(patient.getRole())) {
+            return "redirect:/patients";
+        }
+
+        model.addAttribute("patient", patient);
+
+        return "views/edit-patient";
+    }
+
+    // UPDATE PATIENT
+    @PostMapping("/patients/update/{id}")
+    public String updatePatient(
+            @PathVariable Integer id,
+            @RequestParam String name,
+            @RequestParam String gender,
+            @RequestParam String address,
+            @RequestParam String email,
+            @RequestParam String phone,
+            HttpServletRequest request) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        User patient = userRepository.findById(id).orElse(null);
+
+        if (patient == null ||
+                !"Patient".equalsIgnoreCase(patient.getRole())) {
+            return "redirect:/patients";
+        }
+
+        User existingUser = userRepository.findByEmail(email.trim())
+                .orElse(null);
+
+        if (existingUser != null &&
+                existingUser.getId() != id) {
+            return "redirect:/patients/edit/" + id;
+        }
+
+        patient.setName(name.trim());
+        patient.setGender(gender);
+        patient.setAddress(address.trim());
+        patient.setEmail(email.trim());
+        patient.setPhone(phone.trim());
+
+        userRepository.save(patient);
+
+        return "redirect:/patients";
+    }
+
+
+    // DELETE PATIENT
+    @PostMapping("/patients/delete/{id}")
+    public String deletePatient(
+            @PathVariable Integer id,
+            HttpServletRequest request,
+            Model model) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        User patient = userRepository.findById(id).orElse(null);
+
+        if (patient == null ||
+                !"Patient".equalsIgnoreCase(patient.getRole())) {
+            return "redirect:/patients";
+        }
+
+        long appointments =
+                appointmentRepository.countByPatient_Id(id);
+
+        long records =
+                medicalRecordRepository.countByPatient_Id(id);
+
+        long bills =
+                billingRepository.countByPatient_Id(id);
+
+        // Do not delete patient if linked records exist
+        if (appointments > 0 || records > 0 || bills > 0) {
+            return "redirect:/patients?error=linkedRecords";
+        }
+
+        userRepository.delete(patient);
+
+        return "redirect:/patients?deleted=true";
+    }
+
+    
     // SHOW DOCTORS
     @GetMapping("/doctors")
     public String showDoctors(
@@ -328,6 +544,63 @@ public class UserController {
         return "redirect:/doctors";
     }
 
+
+    // ADMIN - SHOW AND SEARCH APPOINTMENTS
+    @GetMapping("/appointments")
+    public String showAllAppointments(
+            @RequestParam(required = false, defaultValue = "") String keyword,
+            HttpServletRequest request,
+            Model model) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        List<Appointment> appointments;
+
+        if (keyword.trim().isEmpty()) {
+
+            appointments = appointmentRepository.findAll();
+
+        } else {
+
+            appointments = new java.util.ArrayList<>();
+
+            appointments.addAll(
+                appointmentRepository
+                    .findByPatient_NameContainingIgnoreCase(keyword)
+            );
+
+            for (Appointment appointment :
+                    appointmentRepository
+                        .findByDoctorNameContainingIgnoreCase(keyword)) {
+
+                if (!appointments.contains(appointment)) {
+                    appointments.add(appointment);
+                }
+            }
+
+            try {
+                int id = Integer.parseInt(keyword);
+
+                appointmentRepository.findById(id).ifPresent(appointment -> {
+                    if (!appointments.contains(appointment)) {
+                        appointments.add(appointment);
+                    }
+                });
+
+            } catch (NumberFormatException e) {
+                // Search keyword is not an ID
+            }
+        }
+
+        model.addAttribute("appointments", appointments);
+        model.addAttribute("keyword", keyword);
+
+        return "views/appointments";
+    }
+
+
     // SHOW APPOINTMENT PAGE
     @GetMapping("/appointment")
     public String showAppointment(
@@ -348,10 +621,86 @@ public class UserController {
         }
 
         model.addAttribute("patientName", patient.getName());
+        model.addAttribute("doctors",
+                userRepository.findByRoleIgnoreCase("Doctor"));
 
         return "views/appointment";
     }
 
+    // ADMIN - EDIT APPOINTMENT PAGE
+    @GetMapping("/appointments/edit/{id}")
+    public String editAppointment(
+            @PathVariable int id,
+            HttpServletRequest request,
+            Model model) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        Appointment appointment =
+                appointmentRepository.findById(id).orElse(null);
+
+        if (appointment == null) {
+            return "redirect:/appointments";
+        }
+
+        model.addAttribute("appointment", appointment);
+
+        return "views/edit-appointment";
+    }
+
+    // ADMIN - UPDATE APPOINTMENT
+    @PostMapping("/appointments/update/{id}")
+    public String updateAppointment(
+            @PathVariable int id,
+            @RequestParam String doctorName,
+            @RequestParam String department,
+            @RequestParam String appointmentDate,
+            @RequestParam String appointmentTime,
+            @RequestParam String status,
+            HttpServletRequest request) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        Appointment appointment =
+                appointmentRepository.findById(id).orElse(null);
+
+        if (appointment == null) {
+            return "redirect:/appointments";
+        }
+
+        appointment.setDoctorName(doctorName);
+        appointment.setDepartment(department);
+        appointment.setAppointmentDate(
+                java.time.LocalDate.parse(appointmentDate));
+        appointment.setAppointmentTime(
+                java.time.LocalTime.parse(appointmentTime));
+        appointment.setStatus(status);
+
+        appointmentRepository.save(appointment);
+
+        return "redirect:/appointments";
+    }
+
+    
+ // ADMIN - DELETE APPOINTMENT
+    @PostMapping("/delete-appointment/{id}")
+    public String deleteAppointment(
+            @PathVariable int id,
+            HttpServletRequest request) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        appointmentRepository.deleteById(id);
+
+        return "redirect:/appointments";
+    }
+    
     // BOOK APPOINTMENT
     @PostMapping("/appointment")
     public String bookAppointment(

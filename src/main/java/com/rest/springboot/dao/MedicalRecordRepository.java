@@ -9,5 +9,7 @@ public interface MedicalRecordRepository
         extends JpaRepository<MedicalRecord, Integer> {
 
     List<MedicalRecord> findByPatient_Id(Integer patientId);
-}
 
+    // Count patient medical records
+    long countByPatient_Id(Integer patientId);
+}

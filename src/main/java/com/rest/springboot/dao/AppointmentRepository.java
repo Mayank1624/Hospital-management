@@ -9,5 +9,14 @@ public interface AppointmentRepository
         extends JpaRepository<Appointment, Integer> {
 
     List<Appointment> findByPatient_Id(int patientId);
-}
 
+    List<Appointment> findByPatient_NameContainingIgnoreCase(String name);
+
+    List<Appointment> findByDoctorNameContainingIgnoreCase(String doctorName);
+
+    // Count patient appointments
+    long countByPatient_Id(int patientId);
+
+    // Latest 5 appointments
+    List<Appointment> findTop5ByOrderByIdDesc();
+}

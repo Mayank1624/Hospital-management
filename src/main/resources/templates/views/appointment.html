@@ -33,12 +33,15 @@
         </select>
 
         <label>Select Doctor</label>
-        <select name="doctorName" required>
-            <option value="">Select Doctor</option>
-            <option value="Dr. Rahul Sharma">Dr. Rahul Sharma</option>
-            <option value="Dr. Priya Singh">Dr. Priya Singh</option>
-            <option value="Dr. Amit Verma">Dr. Amit Verma</option>
-        </select>
+       <select name="doctorName" required>
+    <option value="">Select Doctor</option>
+
+    <option th:each="doctor : ${doctors}"
+            th:value="${doctor.name}"
+            th:text="${doctor.name}">
+    </option>
+
+</select>
 
         <label>Date</label>
         <input type="date"

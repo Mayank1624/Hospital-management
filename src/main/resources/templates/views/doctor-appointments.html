@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Appointments</title>
+   <link rel="stylesheet" href="/css/doctor-appointments.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>👨‍⚕️ Doctor Appointments</h2>
+    <a href="/doctor-dashboard">Back to Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <h1>My Appointments</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="appointment : ${appointments}">
+                <td th:text="${appointment.id}"></td>
+                <td th:text="${appointment.patient.name}"></td>
+                <td th:text="${appointment.department}"></td>
+                <td th:text="${appointment.appointmentDate}"></td>
+                <td th:text="${appointment.appointmentTime}"></td>
+                <td th:text="${appointment.status}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(appointments)}">
+                <td colspan="6">No appointments found.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>
