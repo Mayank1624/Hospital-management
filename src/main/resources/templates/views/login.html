@@ -5,7 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>HealthCare - Login</title>
+
     <link rel="stylesheet" href="/css/style1.css">
 </head>
 
@@ -25,19 +27,32 @@
         <form action="/login" method="post">
 
             <label>Email</label>
-            <input type="email" name="email"
-                   placeholder="Enter email" required>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter email"
+                   required>
 
             <label>Password</label>
 
             <div class="password-box">
-                <input type="password" id="password"
+
+                <input type="password"
+                       id="password"
                        name="password"
-                       placeholder="Enter password" required>
+                       placeholder="Enter password"
+                       required>
 
                 <span onclick="togglePassword()"
                       id="toggleIcon">👁</span>
+
             </div>
+
+            <!-- Forgot Password Link -->
+            <p style="text-align: right; margin: 10px 0;">
+                <a href="/forgot-password">
+                    Forgot Password?
+                </a>
+            </p>
 
             <label>Login As</label>
 
@@ -51,26 +66,36 @@
 
         </form>
 
-        <p>Don't have an account?
+        <p>
+            Don't have an account?
             <a href="/register">Register</a>
         </p>
 
     </div>
 
     <script>
+
         function togglePassword() {
 
-            const password = document.getElementById("password");
-            const icon = document.getElementById("toggleIcon");
+            const password =
+                document.getElementById("password");
+
+            const icon =
+                document.getElementById("toggleIcon");
 
             if (password.type === "password") {
+
                 password.type = "text";
                 icon.textContent = "🙈";
+
             } else {
+
                 password.type = "password";
                 icon.textContent = "👁";
+
             }
         }
+
     </script>
 
 </body>
