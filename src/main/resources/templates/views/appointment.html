@@ -1,74 +1,196 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Appointment</title>
-    <link rel="stylesheet" href="/css/style5.css">
+    <title>Book Appointment - HealthCare</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f6fa;
+        }
+
+        .navbar {
+            background: #087f8c;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 45px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h2 {
+            text-align: center;
+            color: #087f8c;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #05636d;
+        }
+    </style>
 </head>
+
 <body>
 
-<nav>
-    <h2>🏥 Book Appointment</h2>
-    <a href="/patient-dashboard">Dashboard</a>
-</nav>
+    <nav class="navbar">
+        <div>🏥 HealthCare</div>
 
-<div class="form-container">
-    <h2>Book Appointment</h2>
+        <div>
+            <a href="/patient-dashboard">Dashboard</a>
+            <a href="/my-appointments">My Appointments</a>
+        </div>
+    </nav>
 
-    <form method="post" action="/appointment">
+    <div class="container">
 
-        <label>Patient Name</label>
-     <input type="text"
-       th:value="${patientName}"
-       readonly>
+        <h2>Book Appointment</h2>
 
-        <label>Select Department</label>
-        <select name="department" required>
-            <option value="">Select Department</option>
-            <option value="Cardiology">Cardiology</option>
-            <option value="Dermatology">Dermatology</option>
-            <option value="General Medicine">General Medicine</option>
-        </select>
+        <form action="/appointment" method="post">
 
-        <label>Select Doctor</label>
-       <select name="doctorName" required>
-    <option value="">Select Doctor</option>
+            <label>Patient Name</label>
+            <input type="text"
+                   th:value="${patientName}"
+                   readonly>
 
-    <option th:each="doctor : ${doctors}"
-            th:value="${doctor.name}"
-            th:text="${doctor.name}">
-    </option>
+            <label>Select Department</label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+            </select>
 
-</select>
+            <label>Select Doctor</label>
+            <select id="doctor" name="doctorName" required>
 
-        <label>Date</label>
-        <input type="date"
-               name="appointmentDate"
-               id="appointmentDate"
-               required>
+                <option value="">Select Doctor</option>
 
-        <label>Time</label>
-        <input type="time"
-               name="appointmentTime"
-               required>
+                <option th:each="doctor : ${doctors}"
+                        th:value="${doctor.name}"
+                        th:text="${doctor.name}"
+                        th:attr="data-department=${doctor.department != null ? doctor.department.name : ''}"
+                        th:selected="${doctor.name == selectedDoctorName}">
+                </option>
 
-        <button type="submit">Book Appointment</button>
-    </form>
-</div>
+            </select>
 
-<script>
-    // Past dates ko select karne se rokna
-    const dateInput = document.getElementById("appointmentDate");
+            <label>Appointment Date</label>
+            <input type="date"
+                   name="appointmentDate"
+                   required>
 
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
+            <label>Appointment Time</label>
+            <input type="time"
+                   name="appointmentTime"
+                   required>
 
-    dateInput.min = `${year}-${month}-${day}`;
-</script>
+            <button type="submit">Book Appointment</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        const departmentSelect = document.getElementById("department");
+        const doctorSelect = document.getElementById("doctor");
+
+        const allDoctors = Array.from(doctorSelect.options)
+            .filter(option => option.value !== "");
+
+        const departments = [
+            ...new Set(
+                allDoctors
+                    .map(doctor => doctor.dataset.department)
+                    .filter(department => department)
+            )
+        ];
+
+        departments.forEach(department => {
+            const option = document.createElement("option");
+            option.value = department;
+            option.textContent = department;
+            departmentSelect.appendChild(option);
+        });
+
+        function filterDoctors() {
+            const selectedDepartment = departmentSelect.value;
+            const previousDoctor = doctorSelect.value;
+
+            doctorSelect.innerHTML =
+                '<option value="">Select Doctor</option>';
+
+            allDoctors.forEach(doctor => {
+                if (doctor.dataset.department === selectedDepartment) {
+                    doctorSelect.appendChild(doctor.cloneNode(true));
+                }
+            });
+
+            const matchingDoctor = Array.from(doctorSelect.options)
+                .find(option => option.value === previousDoctor);
+
+            if (matchingDoctor) {
+                doctorSelect.value = previousDoctor;
+            }
+        }
+
+        departmentSelect.addEventListener("change", filterDoctors);
+
+        const initiallySelectedDoctor =
+            allDoctors.find(doctor => doctor.selected);
+
+        if (initiallySelectedDoctor &&
+            initiallySelectedDoctor.dataset.department) {
+
+            departmentSelect.value =
+                initiallySelectedDoctor.dataset.department;
+
+            filterDoctors();
+            doctorSelect.value = initiallySelectedDoctor.value;
+        }
+    </script>
 
 </body>
 </html>

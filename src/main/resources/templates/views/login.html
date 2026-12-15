@@ -29,10 +29,18 @@
                    placeholder="Enter email" required>
 
             <label>Password</label>
-            <input type="password" name="password"
-                   placeholder="Enter password" required>
+
+            <div class="password-box">
+                <input type="password" id="password"
+                       name="password"
+                       placeholder="Enter password" required>
+
+                <span onclick="togglePassword()"
+                      id="toggleIcon">👁</span>
+            </div>
 
             <label>Login As</label>
+
             <select name="role" required>
                 <option value="Patient">Patient</option>
                 <option value="Doctor">Doctor</option>
@@ -48,6 +56,22 @@
         </p>
 
     </div>
+
+    <script>
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const icon = document.getElementById("toggleIcon");
+
+            if (password.type === "password") {
+                password.type = "text";
+                icon.textContent = "🙈";
+            } else {
+                password.type = "password";
+                icon.textContent = "👁";
+            }
+        }
+    </script>
 
 </body>
 </html>

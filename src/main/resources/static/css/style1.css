@@ -163,3 +163,48 @@ nav {
         font-size: 23px;
     }
 }
+
+/* Password Show/Hide Styling */
+
+.password-box {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-box input {
+    width: 100%;
+    padding: 12px 45px 12px 12px;
+    box-sizing: border-box;
+}
+
+.password-box span {
+    position: absolute;
+    right: 14px;
+    cursor: pointer;
+    font-size: 20px;
+    user-select: none;
+    color: #0f766e;
+    transition: 0.2s ease;
+}
+
+.password-box span:hover {
+    transform: scale(1.15);
+}
+
+/* Login Form Improvement */
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 5px rgba(15, 118, 110, 0.25);
+}
+

@@ -29,6 +29,7 @@ nav a {
     background: #3498db;
     padding: 10px 18px;
     border-radius: 6px;
+    transition: 0.3s;
 }
 
 nav a:hover {
@@ -51,7 +52,7 @@ h1 {
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 650px;
+    min-width: 850px;
 }
 
 th {
@@ -70,8 +71,57 @@ tbody tr:hover {
     background: #eef6ff;
 }
 
-td[colspan="6"] {
+td form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+td select {
+    padding: 9px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    outline: none;
+}
+
+td select:focus {
+    border-color: #3498db;
+}
+
+td button {
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+td button:hover {
+    background: #146c43;
+}
+
+td[colspan="7"] {
     text-align: center;
     color: #777;
     padding: 25px;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .container {
+        padding: 15px;
+    }
 }

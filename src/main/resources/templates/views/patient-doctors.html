@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Doctors</title>
+   <link rel="stylesheet" href="/css/patient-doctors.css">
+</head>
+<body>
+
+<nav>
+    <h2>🏥 Available Doctors</h2>
+    <a href="/patient-dashboard">Back to Dashboard</a>
+</nav>
+
+<div class="container">
+    <h1>Our Doctors 👨‍⚕️</h1>
+
+    <div class="cards">
+        <div class="card" th:each="doctor : ${doctors}">
+            <h3 th:text="${doctor.name}">Doctor Name</h3>
+            <p>
+                <strong>Email:</strong>
+                <span th:text="${doctor.email}"></span>
+            </p>
+            <p>
+                <strong>Phone:</strong>
+                <span th:text="${doctor.phone}"></span>
+            </p>
+         <a class="btn"
+   th:href="@{/appointment(doctorName=${doctor.name})}">
+   Book Appointment
+</a>
+        </div>
+    </div>
+
+    <p th:if="${#lists.isEmpty(doctors)}">
+        No doctors available.
+    </p>
+</div>
+
+</body>
+</html>

@@ -63,7 +63,6 @@ public class UserController {
  @GetMapping({
      "/index",
      "/login",
-     "/patient-dashboard",
      "/profile",
      "/register"
  })
@@ -71,6 +70,31 @@ public class UserController {
      String path = request.getServletPath();
      return "views/" + path.substring(1);
  }
+//PATIENT DASHBOARD
+@GetMapping("/patient-dashboard")
+public String patientDashboard(
+      HttpServletRequest request,
+      Model model) {
+
+  if (!isPatient(request)) {
+      return "redirect:/login";
+  }
+
+  Integer patientId = (Integer) request.getSession()
+          .getAttribute("loggedInUser");
+
+  User patient = userRepository.findById(patientId)
+          .orElse(null);
+
+  if (patient == null) {
+      request.getSession().invalidate();
+      return "redirect:/login";
+  }
+
+  model.addAttribute("patientName", patient.getName());
+
+  return "views/patient-dashboard";
+}
 
  // ADMIN DASHBOARD WITH LIVE STATISTICS
  @GetMapping("/admin-dashboard")
@@ -139,6 +163,72 @@ public String doctorAppointments(
   model.addAttribute("appointments", appointments);
 
   return "views/doctor-appointments";
+}
+
+//UPDATE APPOINTMENT STATUS
+
+@PostMapping("/update-appointment-status")
+public String updateAppointmentStatus(
+     @RequestParam Integer appointmentId,
+     @RequestParam String status,
+     HttpServletRequest request) {
+
+ if (!isDoctor(request)) {
+     return "redirect:/login";
+ }
+
+ Integer doctorId = (Integer) request.getSession()
+         .getAttribute("loggedInUser");
+
+ if (doctorId == null) {
+     return "redirect:/login";
+ }
+
+ User doctor = userRepository.findById(doctorId)
+         .orElse(null);
+
+ if (doctor == null) {
+     return "redirect:/login";
+ }
+
+ Appointment appointment = appointmentRepository
+         .findById(appointmentId)
+         .orElse(null);
+
+ if (appointment == null ||
+         !appointment.getDoctorName()
+                 .equalsIgnoreCase(doctor.getName())) {
+     return "redirect:/doctor-appointments";
+ }
+
+ if (!status.equals("CONFIRMED") &&
+         !status.equals("COMPLETED") &&
+         !status.equals("CANCELLED")) {
+     return "redirect:/doctor-appointments";
+ }
+
+ appointment.setStatus(status);
+ appointmentRepository.save(appointment);
+
+ return "redirect:/doctor-appointments";
+}
+
+//PATIENT DOCTORS LIST
+@GetMapping("/patient-doctors")
+public String patientDoctors(
+     HttpServletRequest request,
+     Model model) {
+
+ if (!isPatient(request)) {
+     return "redirect:/login";
+ }
+
+ List<User> doctors =
+         userRepository.findByRoleIgnoreCase("Doctor");
+
+ model.addAttribute("doctors", doctors);
+
+ return "views/patient-doctors";
 }
 
 //DOCTOR DASHBOARD WITH DOCTOR-WISE STATISTICS
@@ -490,113 +580,157 @@ public String doctorPatients(
 
     // ADD DOCTOR PAGE
     @GetMapping("/doctors/add")
-    public String showAddDoctor(HttpServletRequest request) {
+    public String showAddDoctor(
+            HttpServletRequest request,
+            Model model) {
 
         if (!isAdmin(request)) {
             return "redirect:/login";
         }
+
+        model.addAttribute("departments",
+                departmentRepository.findAll());
 
         return "views/add-doctor";
     }
 
     // SAVE NEW DOCTOR
-    @PostMapping("/doctors/add")
-    public String addDoctor(
-            @RequestParam String name,
-            @RequestParam String gender,
-            @RequestParam String address,
-            @RequestParam String email,
-            @RequestParam String phone,
-            @RequestParam String password,
-            HttpServletRequest request,
-            Model model) {
 
-        if (!isAdmin(request)) {
-            return "redirect:/login";
-        }
+ // SAVE NEW DOCTOR
+ @PostMapping("/doctors/add")
+ public String addDoctor(
+         @RequestParam String name,
+         @RequestParam String gender,
+         @RequestParam String address,
+         @RequestParam String email,
+         @RequestParam String phone,
+         @RequestParam String password,
+         @RequestParam Integer departmentId,
+         HttpServletRequest request,
+         Model model) {
 
-        if (userRepository.existsByEmail(email.trim())) {
-            model.addAttribute("error", "Email already registered!");
-            return "views/add-doctor";
-        }
+     if (!isAdmin(request)) {
+         return "redirect:/login";
+     }
 
-        User doctor = new User();
+     Department department = departmentRepository
+             .findById(departmentId)
+             .orElse(null);
 
-        doctor.setName(name.trim());
-        doctor.setGender(gender);
-        doctor.setAddress(address.trim());
-        doctor.setEmail(email.trim());
-        doctor.setPhone(phone.trim());
-        doctor.setPassword(passwordEncoder.encode(password));
-        doctor.setRole("Doctor");
+     if (department == null) {
+         return "redirect:/doctors/add";
+     }
 
-        userRepository.save(doctor);
+     if (userRepository.existsByEmail(email.trim())) {
 
-        return "redirect:/doctors";
-    }
+         model.addAttribute("error", "Email already registered!");
+
+         model.addAttribute("departments",
+                 departmentRepository.findAll());
+
+         return "views/add-doctor";
+     }
+
+     User doctor = new User();
+
+     doctor.setName(name.trim());
+     doctor.setGender(gender);
+     doctor.setAddress(address.trim());
+     doctor.setEmail(email.trim());
+     doctor.setPhone(phone.trim());
+     doctor.setPassword(passwordEncoder.encode(password));
+     doctor.setRole("Doctor");
+     doctor.setDepartment(department);
+
+     userRepository.save(doctor);
+
+     return "redirect:/doctors";
+ }
+
 
     // EDIT DOCTOR PAGE
-    @GetMapping("/doctors/edit/{id}")
-    public String editDoctor(
-            @PathVariable Integer id,
-            HttpServletRequest request,
-            Model model) {
+//EDIT DOCTOR PAGE
+@GetMapping("/doctors/edit/{id}")
+public String editDoctor(
+      @PathVariable Integer id,
+      HttpServletRequest request,
+      Model model) {
 
-        if (!isAdmin(request)) {
-            return "redirect:/login";
-        }
+  if (!isAdmin(request)) {
+      return "redirect:/login";
+  }
 
-        User doctor = userRepository.findById(id).orElse(null);
+  User doctor = userRepository.findById(id).orElse(null);
 
-        if (doctor == null
-                || !"Doctor".equalsIgnoreCase(doctor.getRole())) {
-            return "redirect:/doctors";
-        }
+  if (doctor == null
+          || !"Doctor".equalsIgnoreCase(doctor.getRole())) {
+      return "redirect:/doctors";
+  }
 
-        model.addAttribute("doctor", doctor);
+  model.addAttribute("doctor", doctor);
 
-        return "views/edit-doctor";
-    }
+  model.addAttribute("departments",
+          departmentRepository.findAll());
 
-    // UPDATE DOCTOR
-    @PostMapping("/doctors/update/{id}")
-    public String updateDoctor(
-            @PathVariable Integer id,
-            @RequestParam String name,
-            @RequestParam String gender,
-            @RequestParam String address,
-            @RequestParam String email,
-            @RequestParam String phone,
-            HttpServletRequest request) {
+  return "views/edit-doctor";
+}
 
-        if (!isAdmin(request)) {
-            return "redirect:/login";
-        }
 
-        User doctor = userRepository.findById(id).orElse(null);
+//UPDATE DOCTOR
+@PostMapping("/doctors/update/{id}")
+public String updateDoctor(
+     @PathVariable Integer id,
+     @RequestParam String name,
+     @RequestParam String gender,
+     @RequestParam String address,
+     @RequestParam String email,
+     @RequestParam String phone,
+     @RequestParam Integer departmentId,
+     HttpServletRequest request) {
 
-        if (doctor == null
-                || !"Doctor".equalsIgnoreCase(doctor.getRole())) {
-            return "redirect:/doctors";
-        }
+ if (!isAdmin(request)) {
+     return "redirect:/login";
+ }
 
-        User existingUser = userRepository.findByEmail(email.trim())
-                .orElse(null);
+ User doctor = userRepository.findById(id).orElse(null);
 
-        if (existingUser != null && existingUser.getId() != id) {
-            return "redirect:/doctors/edit/" + id;
-        }
+ if (doctor == null ||
+         !"Doctor".equalsIgnoreCase(doctor.getRole())) {
+     return "redirect:/doctors";
+ }
 
-        doctor.setName(name.trim());
-        doctor.setGender(gender);
-        doctor.setAddress(address.trim());
-        doctor.setEmail(email.trim());
-        doctor.setPhone(phone.trim());
+ // Check duplicate email
+ User existingUser = userRepository.findByEmail(email.trim())
+         .orElse(null);
 
-        userRepository.save(doctor);
+ if (existingUser != null &&
+	        existingUser.getId() != doctor.getId()) {
+     return "redirect:/doctors/edit/" + id;
+ }
 
-        return "redirect:/doctors";
-    }
+ // Find selected department
+ Department department = departmentRepository
+         .findById(departmentId)
+         .orElse(null);
+
+ if (department == null) {
+     return "redirect:/doctors/edit/" + id;
+ }
+
+ // Update doctor details
+ doctor.setName(name.trim());
+ doctor.setGender(gender);
+ doctor.setAddress(address.trim());
+ doctor.setEmail(email.trim());
+ doctor.setPhone(phone.trim());
+ doctor.setDepartment(department);
+
+ userRepository.save(doctor);
+
+ return "redirect:/doctors";
+}
+
+
 
     // DELETE DOCTOR
     @PostMapping("/doctors/delete/{id}")
@@ -674,11 +808,12 @@ public String doctorPatients(
         return "views/appointments";
     }
 
-
-    // SHOW APPOINTMENT PAGE
+ // SHOW APPOINTMENT PAGE
     @GetMapping("/appointment")
     public String showAppointment(
-            HttpServletRequest request, Model model) {
+            @RequestParam(required = false) String doctorName,
+            HttpServletRequest request,
+            Model model) {
 
         Integer patientId = (Integer) request.getSession()
                 .getAttribute("loggedInUser");
@@ -695,8 +830,11 @@ public String doctorPatients(
         }
 
         model.addAttribute("patientName", patient.getName());
+
         model.addAttribute("doctors",
                 userRepository.findByRoleIgnoreCase("Doctor"));
+
+        model.addAttribute("selectedDoctorName", doctorName);
 
         return "views/appointment";
     }
@@ -776,6 +914,8 @@ public String doctorPatients(
     }
     
     // BOOK APPOINTMENT
+
+    // BOOK APPOINTMENT
     @PostMapping("/appointment")
     public String bookAppointment(
             @RequestParam String doctorName,
@@ -791,20 +931,35 @@ public String doctorPatients(
             return "redirect:/login";
         }
 
-        User patient = userRepository.findById(patientId).orElse(null);
+        User patient = userRepository.findById(patientId)
+                .orElse(null);
 
         if (patient == null) {
             request.getSession().invalidate();
             return "redirect:/login";
         }
 
+        // Verify doctor belongs to selected department
+        User doctor = userRepository
+                .findByNameIgnoreCaseAndRoleIgnoreCaseAndDepartment_Name(
+                        doctorName.trim(),
+                        "Doctor",
+                        department.trim())
+                .orElse(null);
+
+        if (doctor == null) {
+            return "redirect:/appointment?error=invalidDoctor";
+        }
+
         Appointment appointment = new Appointment();
 
         appointment.setPatient(patient);
-        appointment.setDoctorName(doctorName);
+        appointment.setDoctorName(doctor.getName());
         appointment.setDepartment(department);
+
         appointment.setAppointmentDate(
                 java.time.LocalDate.parse(appointmentDate));
+
         appointment.setAppointmentTime(
                 java.time.LocalTime.parse(appointmentTime));
 
@@ -812,6 +967,7 @@ public String doctorPatients(
 
         return "redirect:/my-appointments";
     }
+
 
     // MY APPOINTMENTS
     @GetMapping("/my-appointments")

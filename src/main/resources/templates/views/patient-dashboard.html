@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,24 +11,31 @@
 
 <nav>
     <h2>🏥 Patient Dashboard</h2>
-  <a href="/index" class="logout-btn">Logout</a>
+  <form action="/logout" method="post">
+    <button type="submit" class="logout-btn">Logout</button>
+</form>
 </nav>
 
 <div class="container">
-    <h1>Welcome, Patient 👋</h1>
+<h1>Welcome, <span th:text="${patientName}">Patient</span> 👋</h1>
 
     <div class="cards">
         <div class="card">
             <h3>👨‍⚕️ Doctors</h3>
             <p>View available doctors.</p>
-            <a class="btn" href="/doctors">View Doctors</a>
+         <a class="btn" href="/patient-doctors">View Doctors</a>
         </div>
 
-        <div class="card">
-            <h3>📅 Appointments</h3>
-            <p>Book and manage appointments.</p>
-            <a class="btn" href="/appointment">Book Now</a>
-        </div>
+    
+<div class="card">
+    <h3>📅 Appointments</h3>
+    <p>Book and manage appointments.</p>
+
+    <a class="btn" href="/appointment">Book Now</a>
+
+    <a class="btn" href="/my-appointments">My Appointments</a>
+</div>
+    
 
         <div class="card">
             <h3>📋 Medical Records</h3>

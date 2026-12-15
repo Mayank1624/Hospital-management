@@ -41,8 +41,7 @@
 
         <div class="doctor-grid">
 
-            <div class="doctor-card"
-                 th:each="doctor : ${doctors}">
+            <div class="doctor-card" th:each="doctor : ${doctors}">
 
                 <div class="doctor-header">
                     <div class="doctor-avatar">👨‍⚕️</div>
@@ -56,10 +55,21 @@
                     <p class="specialization">Doctor</p>
 
                     <div class="doctor-details">
+
                         <p th:text="'Gender: ' + ${doctor.gender}"></p>
+
+                        <p th:text="'Department: ' +
+                            (${doctor.department != null}
+                            ? ${doctor.department.name}
+                            : 'Not Assigned')">
+                        </p>
+
                         <p th:text="'Address: ' + ${doctor.address}"></p>
+
                         <p th:text="'Phone: ' + ${doctor.phone}"></p>
+
                         <p th:text="'Email: ' + ${doctor.email}"></p>
+
                     </div>
 
                     <a class="book-btn"
@@ -83,7 +93,6 @@
             </p>
 
         </div>
-
     </section>
 
 </body>

@@ -13,7 +13,6 @@
 
     <nav class="navbar">
         <div class="logo">🏥 <span>HealthCare</span></div>
-
         <div class="nav-links">
             <a href="/doctors">Back to Doctors</a>
             <a href="/admin-dashboard">Dashboard</a>
@@ -39,12 +38,21 @@
             <select name="gender" required>
                 <option value="Male"
                         th:selected="${doctor.gender == 'Male'}">Male</option>
-
                 <option value="Female"
                         th:selected="${doctor.gender == 'Female'}">Female</option>
-
                 <option value="Other"
                         th:selected="${doctor.gender == 'Other'}">Other</option>
+            </select>
+
+            <!-- Department Dropdown -->
+            <select name="departmentId" required>
+                <option value="">Select Department</option>
+
+                <option th:each="department : ${departments}"
+                        th:value="${department.id}"
+                        th:text="${department.name}"
+                        th:selected="${doctor.department != null and doctor.department.id == department.id}">
+                </option>
             </select>
 
             <input type="text"

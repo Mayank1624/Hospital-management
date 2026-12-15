@@ -18,6 +18,10 @@ public class User {
     private String phone;
     private String password;
     private String role;
+    
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
 
     public User() {
     }
@@ -84,5 +88,12 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 }

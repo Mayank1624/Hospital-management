@@ -6,6 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Doctor - HealthCare</title>
+
     <link rel="stylesheet" th:href="@{/css/doctor.css}">
 </head>
 
@@ -13,6 +14,7 @@
 
     <nav class="navbar">
         <div class="logo">🏥 <span>HealthCare</span></div>
+
         <div class="nav-links">
             <a href="/doctors">Back to Doctors</a>
             <a href="/admin-dashboard">Dashboard</a>
@@ -29,9 +31,11 @@
         <form action="/doctors/add" method="post"
               style="max-width:600px; margin:30px auto;">
 
+            <!-- Doctor Name -->
             <input type="text" name="name"
                    placeholder="Doctor Name" required>
 
+            <!-- Gender -->
             <select name="gender" required>
                 <option value="">Select Gender</option>
                 <option value="Male">Male</option>
@@ -39,17 +43,33 @@
                 <option value="Other">Other</option>
             </select>
 
+            <!-- Department -->
+            <select name="departmentId" required>
+                <option value="">Select Department</option>
+
+                <option th:each="dept : ${departments}"
+                        th:value="${dept.id}"
+                        th:text="${dept.name}">
+                </option>
+            </select>
+
+            <!-- Address -->
             <input type="text" name="address"
                    placeholder="Address" required>
 
+            <!-- Email -->
             <input type="email" name="email"
-                   placeholder="Email Address" required>
+                   placeholder="Email Address"
+                   autocomplete="off" required>
 
+            <!-- Phone -->
             <input type="text" name="phone"
                    placeholder="Phone Number" required>
 
+            <!-- Password -->
             <input type="password" name="password"
-                   placeholder="Login Password" required>
+                   placeholder="Login Password"
+                   autocomplete="new-password" required>
 
             <button type="submit">Save Doctor</button>
 

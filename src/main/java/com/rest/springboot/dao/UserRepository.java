@@ -24,4 +24,12 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     List<User> findByRoleIgnoreCaseAndPhoneContaining(
             String role, String phone);
 
+    // Find doctors by department ID
+    List<User> findByRoleIgnoreCaseAndDepartment_Id(
+            String role, Integer departmentId);
+
+    // Find doctor by name, role and department name
+    Optional<User> findByNameIgnoreCaseAndRoleIgnoreCaseAndDepartment_Name(
+            String name, String role, String departmentName);
+
 }
