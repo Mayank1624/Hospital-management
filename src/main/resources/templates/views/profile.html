@@ -1,51 +1,104 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
-    <link rel="stylesheet" href="css/style12.css">
+
+    <title>My Profile</title>
+
+    <link rel="stylesheet" th:href="@{/css/style12.css}">
 </head>
+
 <body>
 
-<nav>
-    <h2>👤 My Profile</h2>
-    <a href="/patient-dashboard">Dashboard</a>
-</nav>
+    <nav>
+        <h2>👤 My Profile</h2>
 
-<div class="form-container">
-    <h2>Profile</h2>
+        <a th:if="${user.role == 'Patient'}"
+           href="/patient-dashboard">Dashboard</a>
 
-    <form onsubmit="updateProfile(event)">
-        <label>Name</label>
-        <input type="text" value="Mayank">
+        <a th:if="${user.role == 'Doctor'}"
+           href="/doctor-dashboard">Dashboard</a>
 
-        <label>Email</label>
-        <input type="email" value="mayank@example.com">
+        <a th:if="${user.role == 'Admin'}"
+           href="/admin-dashboard">Dashboard</a>
+    </nav>
 
-        <label>Phone</label>
-        <input type="tel" value="9876543210">
+    <div class="form-container">
 
-        <label>Gender</label>
-        <select>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
-        </select>
+        <h2>Profile</h2>
 
-        <button type="submit">Update Profile</button>
-    </form>
-</div>
+        <!-- SUCCESS MESSAGE -->
+        <div th:if="${param.updated != null}"
+             style="color: green; text-align: center; margin-bottom: 15px;">
+            Profile updated successfully!
+        </div>
 
+        <!-- ERROR MESSAGE -->
+        <div th:if="${param.error != null}"
+             style="color: red; text-align: center; margin-bottom: 15px;">
+            Please fill in all fields.
+        </div>
 
-<script>
-function updateProfile(event) {
-    event.preventDefault();
+        <form th:action="@{/profile/update}" method="post">
 
-    alert("Profile updated successfully!");
-}
-</script>
+            <label>Name</label>
+            <input type="text"
+                   name="name"
+                   th:value="${user.name}"
+                   required>
+
+            <label>Email</label>
+            <input type="email"
+                   th:value="${user.email}"
+                   readonly>
+
+            <label>Phone</label>
+            <input type="tel"
+                   name="phone"
+                   th:value="${user.phone}"
+                   required>
+
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+
+                <option value="Male"
+                        th:selected="${user.gender == 'Male'}">
+                    Male
+                </option>
+
+                <option value="Female"
+                        th:selected="${user.gender == 'Female'}">
+                    Female
+                </option>
+
+                <option value="Other"
+                        th:selected="${user.gender == 'Other'}">
+                    Other
+                </option>
+            </select>
+
+            <label>Address</label>
+            <input type="text"
+                   name="address"
+                   th:value="${user.address}"
+                   required>
+
+            <label>Role</label>
+            <input type="text"
+                   th:value="${user.role}"
+                   readonly>
+
+            <button type="submit">
+                Update Profile
+            </button>
+
+        </form>
+
+    </div>
+
 </body>
 </html>
-

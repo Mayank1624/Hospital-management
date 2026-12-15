@@ -1,64 +1,195 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HealthCare Hospital</title>
-    <link rel="stylesheet" href="css/style.css">
+
+    <title>HealthCare Hospital | Quality Healthcare</title>
+
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
 
-<nav>
-    <h2>🏥 HealthCare</h2>
-    <div>
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="/index" class="logo">
+        <span>🏥</span> HealthCare
+    </a>
+
+    <div class="nav-links">
         <a href="/index">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
         <a href="/login">Login</a>
-        <a class="btn" href="/register">Register</a>
+        <a href="/register" class="register-btn">Register</a>
     </div>
 </nav>
 
+<!-- HERO SECTION -->
 <section class="hero">
-    <div>
-        <p>WELCOME TO HEALTHCARE</p>
-        <h1>Your Health,<br>
-            Our Priority</h1>
+    <div class="hero-content">
+
+        <span class="hero-tag">WELCOME TO HEALTHCARE HOSPITAL</span>
+
+        <h1>
+            Your Health,<br>
+            Our <span>Priority.</span>
+        </h1>
+
         <p>
-            Quality healthcare with trusted doctors,
-            modern facilities and easy appointment booking.
+            Experience quality healthcare with expert doctors,
+            modern facilities and compassionate patient care.
+            Your well-being is our greatest responsibility.
         </p>
-        <a class="btn" href="/appointment">
-            Book Appointment
-        </a>
+
+        <div class="hero-buttons">
+            <a href="/appointment" class="btn">
+                Book Appointment →
+            </a>
+
+            <a href="#services" class="learn-btn">
+                Explore Services
+            </a>
+        </div>
+
+        <div class="hero-trust">
+            <div>
+                <strong>Expert</strong>
+                <small>Doctors</small>
+            </div>
+
+            <div>
+                <strong>Modern</strong>
+                <small>Facilities</small>
+            </div>
+
+            <div>
+                <strong>Patient</strong>
+                <small>Care</small>
+            </div>
+        </div>
+
     </div>
 </section>
 
-<section class="container">
-    <h2>Our Services</h2>
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-content">
+        <span class="section-tag">ABOUT OUR HOSPITAL</span>
+
+        <h2>Healthcare You Can Trust</h2>
+
+        <p>
+            At HealthCare Hospital, we are committed to providing
+            reliable healthcare services through experienced
+            professionals, modern facilities and patient-focused care.
+        </p>
+    </div>
+
+    <div class="about-highlight">
+        <h3>Care That Matters</h3>
+        <p>
+            We believe every patient deserves attention,
+            respect and quality medical care.
+        </p>
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="features">
+
+    <div class="section-heading">
+        <span class="section-tag">WHY CHOOSE US</span>
+        <h2>Your Health Comes First</h2>
+        <p>Committed to quality and trusted healthcare services.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="feature-icon">👨‍⚕️</div>
+            <h3>Expert Doctors</h3>
+            <p>Professional doctors dedicated to patient care.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🏥</div>
+            <h3>Modern Facilities</h3>
+            <p>Modern healthcare facilities for better care.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📅</div>
+            <h3>Easy Appointments</h3>
+            <p>Book and manage appointments conveniently.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">❤️</div>
+            <h3>Patient First</h3>
+            <p>Patient comfort and well-being are our priority.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="container" id="services">
+
+    <div class="section-heading">
+        <span class="section-tag">OUR SERVICES</span>
+        <h2>Complete Healthcare Services</h2>
+        <p>Everything you need to manage your healthcare journey.</p>
+    </div>
 
     <div class="cards">
+
         <div class="card">
-            <h3>👨‍⚕️ Expert Doctors</h3>
-            <p>Experienced doctors for your healthcare needs.</p>
+            <div class="feature-icon">🩺</div>
+            <h3>Doctor Consultation</h3>
+            <p>Connect with doctors for your medical needs.</p>
         </div>
 
         <div class="card">
-            <h3>📅 Easy Appointment</h3>
-            <p>Book your appointment quickly and easily.</p>
+            <div class="feature-icon">📋</div>
+            <h3>Appointments</h3>
+            <p>Book and manage your appointments easily.</p>
         </div>
 
         <div class="card">
-            <h3>💊 Medical Care</h3>
-            <p>Manage prescriptions and medical records.</p>
+            <div class="feature-icon">💊</div>
+            <h3>Prescriptions</h3>
+            <p>Access your prescription information.</p>
         </div>
+
+        <div class="card">
+            <div class="feature-icon">📁</div>
+            <h3>Medical Records</h3>
+            <p>Keep your medical records organized.</p>
+        </div>
+
     </div>
 </section>
 
-<footer>© 2026 HealthCare Hospital</footer>
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+    <h2>Take a Step Towards Better Health</h2>
+    <p>Register with HealthCare Hospital and manage your healthcare online.</p>
+    <a href="/register" class="btn">Get Started →</a>
+</section>
 
-<script src="script.js"></script>
+<!-- FOOTER -->
+<footer class="footer">
+    <h2>🏥 HealthCare Hospital</h2>
+    <p>Committed to Your Health and Well-being.</p>
+    <p>© 2026 HealthCare Hospital. All Rights Reserved.</p>
+</footer>
+
+<script src="/script.js"></script>
 
 </body>
 </html>

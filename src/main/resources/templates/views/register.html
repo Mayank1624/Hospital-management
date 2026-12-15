@@ -1,75 +1,110 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Registration</title>
-    <link rel="stylesheet" href="css/style13.css">
+
+    <title>Patient Registration | HealthCare Hospital</title>
+
+    <link rel="stylesheet" href="/css/style13.css">
 </head>
+
 <body>
 
-<nav>
-    <h2>🏥 HealthCare</h2>
-    <a href="/index">Home</a>
-</nav>
+    <nav class="navbar">
+        <a href="/index" class="logo">🏥 HealthCare</a>
+        <a href="/index" class="home-link">Home</a>
+    </nav>
 
-<div class="form-container">
-    <h2>Patient Registration</h2>
+    <div class="page-container">
 
-   <form action="/register" method="post">
-        <label>Full Name</label>
-        <input type="text" name="name" placeholder="Enter name" required>
+        <div class="welcome-section">
+            <span class="welcome-tag">WELCOME TO HEALTHCARE</span>
 
-        <label>Email</label>
-        <input type="email" name="email"  placeholder="Enter email" required>
+            <h1>Your Health,<br>
+                Our <span>Priority.</span>
+            </h1>
 
-        <label>Phone</label>
-        <input type="tel" name="phone" placeholder="Enter phone number" required>
-        
- 
-<label>Address</label>
-<input type="text" name="address" placeholder="Enter your address" required>
+            <p>
+                Create your patient account and manage your appointments,
+                prescriptions and medical records easily.
+            </p>
 
+            <div class="welcome-features">
+                <div>✓ Easy Appointment Booking</div>
+                <div>✓ Secure Patient Records</div>
+                <div>✓ Quality Healthcare Services</div>
+            </div>
+        </div>
 
-        <label>Password</label>
-        <input type="password" name="password" placeholder="Create password" required>
+        <div class="form-container">
 
-        <label>Gender</label>
- <select name="gender" required>
-    <option value="">Select Gender</option>
-    <option value="Male">Male</option>
-    <option value="Female">Female</option>
-    <option value="Other">Other</option>
-</select>
+            <div class="form-heading">
+                <span class="form-icon">👤</span>
+                <h2>Patient Registration</h2>
+                <p>Create your account to get started</p>
+            </div>
 
-        <button type="submit">Register</button>
-    </form>
+            <form action="/register" method="post">
 
-    <p>Already registered? <a href="/login">Login</a></p>
-</div>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name"
+                           placeholder="Enter your full name" required>
+                </div>
 
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
 
-<script>
-function registerUser(event) {
-    event.preventDefault();
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter phone number" required>
+                </div>
 
-    let name = document.querySelector('input[type="text"]').value;
-    let email = document.querySelector('input[type="email"]').value;
-    let phone = document.querySelector('input[type="tel"]').value;
-    let password = document.querySelector('input[type="password"]').value;
-    let gender = document.querySelector('select').value;
+                <div class="input-group">
+                    <label>Address</label>
+                    <input type="text" name="address"
+                           placeholder="Enter your address" required>
+                </div>
 
-    if (gender === "Select Gender") {
-        alert("Please select gender");
-        return;
-    }
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password"
+                           placeholder="Create a password" required>
+                </div>
 
-    alert("Registration successful!");
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
 
-    window.location.href = "login.html";
-}
-</script>
+                <button type="submit">Create Account →</button>
+
+            </form>
+
+            <p class="login-text">
+                Already registered?
+                <a href="/login">Login here</a>
+            </p>
+
+            <div class="security-text">
+                🔒 Your information is kept secure.
+            </div>
+
+        </div>
+
+    </div>
+
 </body>
 </html>
-

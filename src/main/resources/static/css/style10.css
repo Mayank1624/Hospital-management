@@ -3,6 +3,11 @@
    ADMIN DASHBOARD DESIGN
 ========================= */
 
+/* Global Design */
+* {
+    box-sizing: border-box;
+}
+
 body:has(.cards) {
     background: #f5f9fc;
     margin: 0;
@@ -11,12 +16,43 @@ body:has(.cards) {
 
 /* Navigation */
 nav {
-    background: #123b50;
+    background: linear-gradient(135deg, #123b50, #087f8c);
     color: white;
     padding: 18px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+nav h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+/* My Profile Link */
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 11px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: white;
+    color: #087f8c;
+    transform: translateY(-2px);
+}
+
+/* Logout Form */
+nav form {
+    margin: 0;
 }
 
 /* Admin Container */
@@ -101,6 +137,7 @@ nav {
 
 .container .card .btn:hover {
     background: #065f6b;
+    transform: translateY(-2px);
 }
 
 /* Recent Appointments Table */
@@ -147,18 +184,33 @@ nav {
     background: #dc3545;
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
+    padding: 11px 22px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
 }
 
 .logout-btn:hover {
     background: #b91c1c;
+    transform: translateY(-2px);
 }
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
+
+    nav {
+        padding: 16px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav h2 {
+        width: 100%;
+        text-align: center;
+        font-size: 22px;
+    }
 
     .container {
         padding: 30px 20px;

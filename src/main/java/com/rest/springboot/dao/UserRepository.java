@@ -31,5 +31,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     // Find doctor by name, role and department name
     Optional<User> findByNameIgnoreCaseAndRoleIgnoreCaseAndDepartment_Name(
             String name, String role, String departmentName);
+    
+    long countByDepartment_Id(Integer departmentId);
 
 }

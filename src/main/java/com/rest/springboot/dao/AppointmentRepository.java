@@ -22,4 +22,8 @@ public interface AppointmentRepository
 
     // Latest 5 appointments
     List<Appointment> findTop5ByOrderByIdDesc();
+boolean existsByDoctorNameIgnoreCaseAndAppointmentDateAndAppointmentTime(
+        String doctorName,
+        java.time.LocalDate appointmentDate,
+        java.time.LocalTime appointmentTime);
 }

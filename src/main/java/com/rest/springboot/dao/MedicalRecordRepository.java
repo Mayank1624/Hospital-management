@@ -12,4 +12,6 @@ public interface MedicalRecordRepository
 
     // Count patient medical records
     long countByPatient_Id(Integer patientId);
+    
+    long countByDoctorNameIgnoreCase(String doctorName);
 }

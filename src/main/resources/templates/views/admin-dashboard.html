@@ -5,7 +5,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Admin Dashboard</title>
+
     <link rel="stylesheet" href="/css/style10.css">
 </head>
 
@@ -13,6 +15,9 @@
 
     <nav>
         <h2>⚙️ Admin Dashboard</h2>
+
+        <a href="/profile">👤 My Profile</a>
+
         <form action="/logout" method="post">
             <button type="submit" class="logout-btn">Logout</button>
         </form>
@@ -49,6 +54,7 @@
         </div>
 
         <!-- RECENT APPOINTMENTS -->
+
         <h2>Recent 5 Appointments</h2>
 
         <div class="table-container">
@@ -69,19 +75,12 @@
                 <tbody>
 
                     <tr th:each="appointment : ${recentAppointments}">
-
                         <td th:text="${appointment.patient.name}">Patient</td>
-
                         <td th:text="${appointment.doctorName}">Doctor</td>
-
                         <td th:text="${appointment.department}">Department</td>
-
                         <td th:text="${appointment.appointmentDate}">Date</td>
-
                         <td th:text="${appointment.appointmentTime}">Time</td>
-
                         <td th:text="${appointment.status}">Status</td>
-
                     </tr>
 
                     <tr th:if="${#lists.isEmpty(recentAppointments)}">

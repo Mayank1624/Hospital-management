@@ -1,108 +1,274 @@
-/* Patient Registration Page */
 
-body:has(.form-container) {
-    background: linear-gradient(135deg, #e3f2fd, #f1f8ff);
-    min-height: 100vh;
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     font-family: Arial, sans-serif;
+    background: #f1f7fc;
+    color: #243447;
+    min-height: 100vh;
 }
 
 /* Navbar */
-nav {
-    background: #0d6efd;
-    color: white;
-    padding: 15px 40px;
+.navbar {
+    height: 75px;
+    padding: 0 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
 }
 
-nav h2 {
-    margin: 0;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
+.logo {
+    font-size: 25px;
     font-weight: bold;
+    color: #0879b9;
+    text-decoration: none;
 }
 
-/* Registration Box */
-.form-container {
-    width: 400px;
-    margin: 40px auto;
-    padding: 30px;
+.home-link {
+    text-decoration: none;
+    color: #0879b9;
+    font-weight: bold;
+    padding: 10px 22px;
+    border: 1px solid #0879b9;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.home-link:hover {
+    background: #0879b9;
+    color: white;
+}
+
+/* Main Layout */
+.page-container {
+    width: 90%;
+    max-width: 1150px;
+    min-height: 650px;
+    margin: 45px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     background: white;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(22, 65, 100, 0.12);
 }
 
-.form-container h2 {
+/* Welcome Section */
+.welcome-section {
+    padding: 85px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    background:
+        linear-gradient(rgba(5, 43, 73, 0.82),
+                        rgba(5, 43, 73, 0.88)),
+        url("/images/hospital-bg.png") center/cover no-repeat;
+}
+
+.welcome-tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #8de2ff;
+    margin-bottom: 22px;
+}
+
+.welcome-section h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.welcome-section h1 span {
+    color: #55d5e8;
+}
+
+.welcome-section p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e1eff7;
+    max-width: 420px;
+}
+
+.welcome-features {
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    font-size: 14px;
+    color: #eaf8ff;
+}
+
+/* Registration Form */
+.form-container {
+    padding: 45px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-heading {
     text-align: center;
-    color: #0d6efd;
     margin-bottom: 25px;
 }
 
-.form-container form {
-    display: flex;
-    flex-direction: column;
+.form-icon {
+    display: inline-flex;
+    width: 55px;
+    height: 55px;
+    align-items: center;
+    justify-content: center;
+    background: #e5f6fc;
+    border-radius: 50%;
+    font-size: 25px;
+    margin-bottom: 12px;
 }
 
-.form-container label {
-    margin: 8px 0 5px;
+.form-heading h2 {
+    font-size: 27px;
+    color: #123c5a;
+    margin-bottom: 8px;
+}
+
+.form-heading p {
+    color: #8493a0;
+    font-size: 13px;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
     font-weight: bold;
-    color: #333;
+    color: #344d60;
 }
 
-.form-container input,
-.form-container select {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 14px;
+.input-group input,
+.input-group select {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #dce5ec;
+    border-radius: 7px;
     outline: none;
+    font-size: 13px;
+    background: #fbfdff;
+    color: #344d60;
+    transition: 0.3s;
 }
 
-.form-container input:focus,
-.form-container select:focus {
-    border-color: #0d6efd;
-    box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+.input-group input:focus,
+.input-group select:focus {
+    border-color: #0789c9;
+    box-shadow: 0 0 0 3px rgba(7, 137, 201, 0.10);
+    background: white;
 }
 
-.form-container button {
-    margin-top: 20px;
-    padding: 12px;
-    background: #0d6efd;
-    color: white;
+.input-group input::placeholder {
+    color: #aab5bf;
+}
+
+/* Register Button */
+form button {
+    width: 100%;
+    height: 47px;
+    margin-top: 8px;
     border: none;
-    border-radius: 6px;
-    font-size: 16px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #0789c9, #08649e);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-.form-container button:hover {
-    background: #084298;
+form button:hover {
+    background: linear-gradient(135deg, #08649e, #064b78);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(8, 100, 158, 0.2);
 }
 
-.form-container p {
+/* Login Link */
+.login-text {
     text-align: center;
     margin-top: 20px;
+    font-size: 13px;
+    color: #788895;
 }
 
-.form-container p a {
-    color: #0d6efd;
-    text-decoration: none;
+.login-text a {
+    color: #0789c9;
     font-weight: bold;
+    text-decoration: none;
 }
 
-/* Mobile Responsive */
-@media (max-width: 500px) {
-    .form-container {
-        width: 85%;
-        padding: 20px;
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+.security-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 12px;
+    color: #8b9ba8;
+}
+
+/* Responsive Design */
+@media (max-width: 850px) {
+    .page-container {
+        grid-template-columns: 1fr;
+        max-width: 550px;
     }
 
-    nav {
-        padding: 15px 20px;
+    .welcome-section {
+        padding: 45px 35px;
+    }
+
+    .welcome-section h1 {
+        font-size: 36px;
+    }
+
+    .form-container {
+        padding: 40px 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .page-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .welcome-section {
+        padding: 35px 25px;
+    }
+
+    .form-container {
+        padding: 35px 22px;
+    }
+
+    .form-heading h2 {
+        font-size: 23px;
     }
 }

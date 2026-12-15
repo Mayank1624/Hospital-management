@@ -63,13 +63,79 @@ public class UserController {
  @GetMapping({
      "/index",
      "/login",
-     "/profile",
      "/register"
  })
  public String pages(HttpServletRequest request) {
      String path = request.getServletPath();
      return "views/" + path.substring(1);
  }
+//VIEW PROFILE
+@GetMapping("/profile")
+public String showProfile(
+      HttpServletRequest request,
+      Model model) {
+
+  Integer userId = (Integer) request.getSession()
+          .getAttribute("loggedInUser");
+
+  if (userId == null) {
+      return "redirect:/login";
+  }
+
+  User user = userRepository.findById(userId)
+          .orElse(null);
+
+  if (user == null) {
+      request.getSession().invalidate();
+      return "redirect:/login";
+  }
+
+  model.addAttribute("user", user);
+
+  return "views/profile";
+}
+
+//UPDATE PROFILE
+@PostMapping("/profile/update")
+public String updateProfile(
+     @RequestParam String name,
+     @RequestParam String phone,
+     @RequestParam String gender,
+     @RequestParam String address,
+     HttpServletRequest request) {
+
+ Integer userId = (Integer) request.getSession()
+         .getAttribute("loggedInUser");
+
+ if (userId == null) {
+     return "redirect:/login";
+ }
+
+ User user = userRepository.findById(userId)
+         .orElse(null);
+
+ if (user == null) {
+     request.getSession().invalidate();
+     return "redirect:/login";
+ }
+
+ if (name.trim().isEmpty()
+         || phone.trim().isEmpty()
+         || gender.trim().isEmpty()
+         || address.trim().isEmpty()) {
+     return "redirect:/profile?error=empty";
+ }
+
+ user.setName(name.trim());
+ user.setPhone(phone.trim());
+ user.setGender(gender.trim());
+ user.setAddress(address.trim());
+
+ userRepository.save(user);
+
+ return "redirect:/profile?updated=true";
+}
+
 //PATIENT DASHBOARD
 @GetMapping("/patient-dashboard")
 public String patientDashboard(
@@ -318,14 +384,20 @@ public String doctorPatients(
 
  return "views/doctor-patients";
 }
-    // SHOW DEPARTMENTS
-    @GetMapping("/departments")
-    public String showDepartments(Model model) {
-        model.addAttribute("departments",
-                departmentRepository.findAll());
+@GetMapping("/departments")
+public String showDepartments(
+        HttpServletRequest request,
+        Model model) {
 
-        return "views/departments";
+    if (!isAdmin(request)) {
+        return "redirect:/login";
     }
+
+    model.addAttribute("departments",
+            departmentRepository.findAll());
+
+    return "views/departments";
+}
 
     // ADD DEPARTMENT
     @PostMapping("/departments/add")
@@ -731,26 +803,45 @@ public String updateDoctor(
 }
 
 
+//DELETE DOCTOR
+@PostMapping("/doctors/delete/{id}")
+public String deleteDoctor(
+     @PathVariable Integer id,
+     HttpServletRequest request) {
 
-    // DELETE DOCTOR
-    @PostMapping("/doctors/delete/{id}")
-    public String deleteDoctor(
-            @PathVariable Integer id,
-            HttpServletRequest request) {
+ if (!isAdmin(request)) {
+     return "redirect:/login";
+ }
 
-        if (!isAdmin(request)) {
-            return "redirect:/login";
-        }
+ User doctor = userRepository.findById(id).orElse(null);
 
-        User doctor = userRepository.findById(id).orElse(null);
+ if (doctor == null
+         || !"Doctor".equalsIgnoreCase(doctor.getRole())) {
+     return "redirect:/doctors";
+ }
 
-        if (doctor != null
-                && "Doctor".equalsIgnoreCase(doctor.getRole())) {
-            userRepository.delete(doctor);
-        }
+ String doctorName = doctor.getName();
 
-        return "redirect:/doctors";
-    }
+ long appointments =
+         appointmentRepository
+         .countByDoctorNameContainingIgnoreCase(doctorName);
+
+ long records =
+         medicalRecordRepository
+         .countByDoctorNameIgnoreCase(doctorName);
+
+ long prescriptions =
+         prescriptionRepository
+         .countByDoctorNameIgnoreCase(doctorName);
+
+ if (appointments > 0 || records > 0 || prescriptions > 0) {
+     return "redirect:/doctors?error=linkedRecords";
+ }
+
+ userRepository.delete(doctor);
+
+ return "redirect:/doctors?deleted=true";
+}
 
 
     // ADMIN - SHOW AND SEARCH APPOINTMENTS
@@ -950,18 +1041,30 @@ public String updateDoctor(
         if (doctor == null) {
             return "redirect:/appointment?error=invalidDoctor";
         }
+     // Check duplicate doctor appointment
+        java.time.LocalDate date =
+                java.time.LocalDate.parse(appointmentDate);
 
+        java.time.LocalTime time =
+                java.time.LocalTime.parse(appointmentTime);
+
+        boolean alreadyBooked =
+                appointmentRepository
+                .existsByDoctorNameIgnoreCaseAndAppointmentDateAndAppointmentTime(
+                        doctor.getName(), date, time);
+
+        if (alreadyBooked) {
+            return "redirect:/appointment?error=slotBooked";
+        }
+        
         Appointment appointment = new Appointment();
 
         appointment.setPatient(patient);
         appointment.setDoctorName(doctor.getName());
         appointment.setDepartment(department);
 
-        appointment.setAppointmentDate(
-                java.time.LocalDate.parse(appointmentDate));
-
-        appointment.setAppointmentTime(
-                java.time.LocalTime.parse(appointmentTime));
+        appointment.setAppointmentDate(date);
+        appointment.setAppointmentTime(time);
 
         appointmentRepository.save(appointment);
 
@@ -1192,11 +1295,10 @@ public String updateDoctor(
         return "views/add-medical-record";
     }
 
-    // SAVE MEDICAL RECORD
+ // SAVE MEDICAL RECORD
     @PostMapping("/add-medical-record")
     public String saveMedicalRecord(
             @RequestParam Integer patientId,
-            @RequestParam String doctorName,
             @RequestParam String diagnosis,
             @RequestParam String recordDate,
             @RequestParam String notes,
@@ -1206,7 +1308,25 @@ public String updateDoctor(
             return "redirect:/login";
         }
 
-        User patient = userRepository.findById(patientId).orElse(null);
+        Integer doctorId = (Integer) request.getSession()
+                .getAttribute("loggedInUser");
+
+        if (doctorId == null) {
+            request.getSession().invalidate();
+            return "redirect:/login";
+        }
+
+        User doctor = userRepository.findById(doctorId)
+                .orElse(null);
+
+        User patient = userRepository.findById(patientId)
+                .orElse(null);
+
+        if (doctor == null
+                || !"Doctor".equalsIgnoreCase(doctor.getRole())) {
+            request.getSession().invalidate();
+            return "redirect:/login";
+        }
 
         if (patient == null
                 || !"Patient".equalsIgnoreCase(patient.getRole())) {
@@ -1216,7 +1336,7 @@ public String updateDoctor(
         MedicalRecord record = new MedicalRecord();
 
         record.setPatient(patient);
-        record.setDoctorName(doctorName);
+        record.setDoctorName(doctor.getName());
         record.setDiagnosis(diagnosis);
         record.setRecordDate(
                 java.time.LocalDate.parse(recordDate));
@@ -1226,8 +1346,8 @@ public String updateDoctor(
 
         return "redirect:/doctor-dashboard";
     }
+ // DELETE DEPARTMENT
 
-    // DELETE DEPARTMENT
     @PostMapping("/departments/delete/{id}")
     public String deleteDepartment(
             @PathVariable Integer id,
@@ -1237,11 +1357,19 @@ public String updateDoctor(
             return "redirect:/login";
         }
 
-        if (departmentRepository.existsById(id)) {
-            departmentRepository.deleteById(id);
+        if (!departmentRepository.existsById(id)) {
+            return "redirect:/departments";
         }
 
-        return "redirect:/departments";
+        long assignedUsers = userRepository.countByDepartment_Id(id);
+
+        if (assignedUsers > 0) {
+            return "redirect:/departments?error=linkedDoctors";
+        }
+
+        departmentRepository.deleteById(id);
+
+        return "redirect:/departments?deleted=true";
     }
 
     // EDIT DEPARTMENT PAGE

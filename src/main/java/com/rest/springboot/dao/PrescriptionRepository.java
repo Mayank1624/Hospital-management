@@ -10,6 +10,8 @@ import com.rest.springboot.entity.Prescription;
 public interface PrescriptionRepository extends JpaRepository<Prescription, Integer> {
 
 	List<Prescription> findByPatient_Id(Integer patientId);
+	
+	long countByDoctorNameIgnoreCase(String doctorName);
 
 }
 

@@ -18,6 +18,20 @@
 
     <div class="container">
 
+        <!-- DELETE ERROR MESSAGE -->
+        <div th:if="${param.error != null and param.error[0] == 'linkedDoctors'}"
+             style="color: red; background: #ffe6e6; padding: 12px;
+                    border-radius: 6px; margin-bottom: 15px; text-align: center;">
+            Cannot delete this department because doctors are assigned to it.
+        </div>
+
+        <!-- DELETE SUCCESS MESSAGE -->
+        <div th:if="${param.deleted != null}"
+             style="color: green; background: #e6ffe6; padding: 12px;
+                    border-radius: 6px; margin-bottom: 15px; text-align: center;">
+            Department deleted successfully!
+        </div>
+
         <!-- ADD DEPARTMENT -->
         <div th:if="${session.userRole == 'Admin'}">
 

@@ -90,6 +90,12 @@
     <div class="container">
 
         <h2>Book Appointment</h2>
+        <div th:if="${param.error != null and param.error[0] == 'slotBooked'}"
+     style="color: red; background: #ffe6e6; padding: 12px;
+            border-radius: 6px; margin-bottom: 15px; text-align: center;">
+    This doctor already has an appointment at the selected date and time.
+    Please select another time.
+</div>
 
         <form action="/appointment" method="post">
 
