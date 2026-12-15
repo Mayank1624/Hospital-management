@@ -83,7 +83,7 @@ public class ForgotPasswordController {
         session.setAttribute("resetOtp", otp);
 
         session.setAttribute("resetOtpExpiry",
-                System.currentTimeMillis() + 300000);
+                System.currentTimeMillis() + 60000);
 
         session.setAttribute("resetOtpAttempts", 0);
 
@@ -100,7 +100,7 @@ public class ForgotPasswordController {
 
             message.setText(
                     "Your password reset OTP is: " + otp +
-                    "\n\nThis OTP is valid for 5 minutes." +
+                    "\n\nThis OTP is valid for 1 minutes." +
                     "\nDo not share this OTP with anyone."
             );
 
