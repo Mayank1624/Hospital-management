@@ -60,15 +60,26 @@ public class UserController {
     }
 
  // STATIC PAGES
- @GetMapping({
-     "/index",
-     "/login",
-     "/register"
- })
- public String pages(HttpServletRequest request) {
-     String path = request.getServletPath();
-     return "views/" + path.substring(1);
- }
+    @GetMapping({
+        "/index",
+        "/login"
+    })
+    public String pages(HttpServletRequest request) {
+        String path = request.getServletPath();
+        return "views/" + path.substring(1);
+    }
+
+    // PATIENT REGISTRATION PAGE
+    @GetMapping("/register")
+    public String showRegisterPage(Model model) {
+
+        User user = new User();
+        user.setEmail("");
+
+        model.addAttribute("user", user);
+
+        return "views/register";
+    }
 //VIEW PROFILE
 @GetMapping("/profile")
 public String showProfile(
@@ -455,7 +466,7 @@ public String showDepartments(
             Model model,
             HttpServletRequest request) {
 
-        User user = userRepository.findByEmail(email).orElse(null);
+    	User user = userRepository.findByEmail(email.trim()).orElse(null);
 
         if (user == null
                 || !passwordEncoder.matches(password, user.getPassword())
@@ -468,6 +479,9 @@ public String showDepartments(
         }
 
         request.getSession().setAttribute("loggedInUser", user.getId());
+        System.out.println("Logged-in Doctor/User: " + user.getName()
+        + " | ID: " + user.getId()
+        + " | Email: " + user.getEmail());
         request.getSession().setAttribute("userRole", user.getRole());
 
         switch (user.getRole().toLowerCase()) {
@@ -757,6 +771,7 @@ public String updateDoctor(
      @RequestParam String address,
      @RequestParam String email,
      @RequestParam String phone,
+     @RequestParam(required = false, defaultValue = "") String password,
      @RequestParam Integer departmentId,
      HttpServletRequest request) {
 
@@ -795,6 +810,9 @@ public String updateDoctor(
  doctor.setAddress(address.trim());
  doctor.setEmail(email.trim());
  doctor.setPhone(phone.trim());
+ if (password != null && !password.trim().isEmpty()) {
+	    doctor.setPassword(passwordEncoder.encode(password.trim()));
+	}
  doctor.setDepartment(department);
 
  userRepository.save(doctor);
@@ -808,7 +826,7 @@ public String updateDoctor(
 public String deleteDoctor(
      @PathVariable Integer id,
      HttpServletRequest request) {
-
+	System.out.println("DELETE DOCTOR REQUEST RECEIVED: " + id);
  if (!isAdmin(request)) {
      return "redirect:/login";
  }
@@ -833,6 +851,9 @@ public String deleteDoctor(
  long prescriptions =
          prescriptionRepository
          .countByDoctorNameIgnoreCase(doctorName);
+ System.out.println("Appointments: " + appointments);
+ System.out.println("Medical Records: " + records);
+ System.out.println("Prescriptions: " + prescriptions);
 
  if (appointments > 0 || records > 0 || prescriptions > 0) {
      return "redirect:/doctors?error=linkedRecords";

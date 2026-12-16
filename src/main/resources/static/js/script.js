@@ -5,3 +5,4 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("HealthCare Hospital website loaded successfully!");
 });
 
+

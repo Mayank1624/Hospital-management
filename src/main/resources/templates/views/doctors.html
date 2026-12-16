@@ -45,7 +45,11 @@
 
                 <div class="doctor-header">
                     <div class="doctor-avatar">👨‍⚕️</div>
-                    <span class="status">● Registered</span>
+
+                    <span class="status"
+                          th:text="${doctor.email == 'doctor@hospital.com'}
+                          ? '★ Default Doctor' : '● Registered Doctor'">
+                    </span>
                 </div>
 
                 <div class="doctor-info">
@@ -86,6 +90,7 @@
                     </form>
 
                 </div>
+
             </div>
 
             <p th:if="${#lists.isEmpty(doctors)}">
@@ -93,6 +98,7 @@
             </p>
 
         </div>
+
     </section>
 
 </body>
