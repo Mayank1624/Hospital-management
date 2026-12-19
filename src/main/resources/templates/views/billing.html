@@ -5,63 +5,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Billing</title>
+    <title>My Billing | HealthCare Hospital</title>
+
     <link rel="stylesheet" th:href="@{/css/style9.css}">
 </head>
 
 <body>
 
-    <nav>
-        <h2>💰 Billing</h2>
-        <a href="/patient-dashboard">Dashboard</a>
+    <nav class="navbar">
+        <div class="logo">
+            <span>✚</span> HealthCare Hospital
+        </div>
+
+        <a href="/patient-dashboard" class="dashboard-btn">
+            ← Dashboard
+        </a>
     </nav>
 
-    <div class="container">
+    <main class="billing-container">
 
-        <p style="color: #b45309;">
-            Demo Payment Only – No real money will be charged.
+        <section class="page-heading">
+            <div>
+                <span class="heading-tag">PATIENT PORTAL</span>
+                <h1>My Billing</h1>
+                <p>View your hospital bills and payment details.</p>
+            </div>
+
+            <div class="billing-icon">₹</div>
+        </section>
+
+        <div class="notice-box">
+            <span class="notice-icon">ⓘ</span>
+            <p>
+                <strong>Demo Payment Only</strong>
+                No real money will be charged.
+            </p>
+        </div>
+
+        <section class="billing-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Billing History</h2>
+                    <p>Your recent bills and payment information</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Service</th>
+                            <th>Amount</th>
+                            <th>Bill Date</th>
+                            <th>Status</th>
+                            <th>Payment Mode</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="bill : ${bills}">
+
+                            <td>
+                                <span class="bill-id"
+                                      th:text="${'#' + bill.id}">
+                                </span>
+                            </td>
+
+                            <td class="service-name"
+                                th:text="${bill.service}">
+                            </td>
+
+                            <td class="amount"
+                                th:text="|₹${bill.amount}|">
+                            </td>
+
+                            <td th:text="${bill.billDate}"></td>
+
+                            <td>
+                                <span class="status-badge"
+                                      th:classappend="${bill.status == 'Pending' ? ' pending' : ' completed'}"
+                                      th:text="${bill.status}">
+                                </span>
+                            </td>
+
+                            <td th:text="${bill.paymentMode != null ? bill.paymentMode : '-'}">
+                            </td>
+
+                            <td class="action-cell">
+
+                                <form th:if="${bill.status == 'Pending'}"
+                                      th:action="@{/demo-pay/{id}(id=${bill.id})}"
+                                      method="post">
+
+                                    <button type="submit" class="pay-btn">
+                                        Demo Pay Now →
+                                    </button>
+
+                                </form>
+
+                                <span th:if="${bill.status != 'Pending'}"
+                                      class="completed-text">
+                                    ✓ Completed
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(bills)}">
+                            <td colspan="7" class="empty-message">
+                                <div class="empty-icon">₹</div>
+                                <strong>No Bills Available</strong>
+                                <p>Your billing records will appear here.</p>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <p class="footer-text">
+            © 2026 HealthCare Hospital. All Rights Reserved.
         </p>
 
-        <table>
-            <tr>
-                <th>Bill ID</th>
-                <th>Service</th>
-                <th>Amount</th>
-                <th>Bill Date</th>
-                <th>Status</th>
-                <th>Payment Mode</th>
-                <th>Action</th>
-            </tr>
-
-            <tr th:each="bill : ${bills}">
-                <td th:text="${bill.id}"></td>
-                <td th:text="${bill.service}"></td>
-                <td th:text="|₹${bill.amount}|"></td>
-                <td th:text="${bill.billDate}"></td>
-                <td th:text="${bill.status}"></td>
-                <td th:text="${bill.paymentMode != null ? bill.paymentMode : '-'}"></td>
-
-                <td>
-                    <form th:if="${bill.status == 'Pending'}"
-                          th:action="@{/demo-pay/{id}(id=${bill.id})}"
-                          method="post">
-
-                        <button type="submit">Demo Pay Now</button>
-                    </form>
-
-                    <span th:if="${bill.status != 'Pending'}">
-                        Completed
-                    </span>
-                </td>
-            </tr>
-
-            <tr th:if="${#lists.isEmpty(bills)}">
-                <td colspan="7">No bills available</td>
-            </tr>
-
-        </table>
-
-    </div>
+    </main>
 
 </body>
 </html>

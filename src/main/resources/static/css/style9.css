@@ -1,99 +1,437 @@
 
-/* =========================
-   BILLING PAGE DESIGN
-========================= */
+/* ==============================
+   HEALTHCARE BILLING PAGE
+============================== */
 
-body:has(table) {
-    background: #f5f9fc;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Billing Container */
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7fb;
+    color: #243447;
+    min-height: 100vh;
+}
 
-.container {
-    padding: 60px 7%;
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #0879b9;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo span {
+    font-size: 27px;
+    color: #0789c9;
+}
+
+.dashboard-btn {
+    text-decoration: none;
+    color: #0879b9;
+    border: 1px solid #0879b9;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.dashboard-btn:hover {
+    background: #0879b9;
+    color: white;
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.billing-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+/* ==============================
+   PAGE HEADING
+============================== */
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.heading-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #0789c9;
+    margin-bottom: 10px;
+}
+
+.page-heading h1 {
+    font-size: 32px;
+    color: #123c5a;
+    margin-bottom: 9px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    color: #8493a0;
+    line-height: 1.6;
+}
+
+.billing-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: #e4f5fc;
+    color: #0789c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+/* ==============================
+   DEMO NOTICE
+============================== */
+
+.notice-box {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 20px;
+    margin-bottom: 25px;
+    background: #fff9e9;
+    border: 1px solid #f5dfaa;
+    border-radius: 10px;
+    color: #945b08;
+}
+
+.notice-icon {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.notice-box p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notice-box strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* ==============================
+   BILLING CARD
+============================== */
+
+.billing-card {
+    background: #ffffff;
+    border-radius: 15px;
+    border: 1px solid #e4edf3;
+    box-shadow: 0 8px 28px rgba(22, 65, 100, 0.07);
+    overflow: hidden;
+}
+
+.card-heading {
+    padding: 24px 25px;
+    border-bottom: 1px solid #eaf0f4;
+}
+
+.card-heading h2 {
+    font-size: 19px;
+    color: #123c5a;
+    margin-bottom: 7px;
+}
+
+.card-heading p {
+    font-size: 13px;
+    color: #8493a0;
+}
+
+/* ==============================
+   TABLE
+============================== */
+
+.table-wrapper {
+    width: 100%;
     overflow-x: auto;
 }
 
-/* Billing Table */
-
-.container table {
+table {
     width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
+    min-width: 850px;
     border-collapse: collapse;
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
-    border: 1px solid #e2edf2;
 }
 
-/* Table Header */
-
-.container table th {
+table thead {
     background: #123b50;
-    color: white;
-    padding: 20px 22px;
+}
+
+table th {
+    padding: 18px 16px;
     text-align: left;
-    font-size: 15px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-/* Table Data */
-
-.container table td {
-    padding: 20px 22px;
-    border-bottom: 1px solid #e2edf2;
-    color: #475569;
-    font-size: 15px;
+table td {
+    padding: 19px 16px;
+    border-bottom: 1px solid #edf1f5;
+    color: #526273;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
-/* Alternate Row */
-
-.container table tr:nth-child(even) {
-    background: #f8fcfd;
+table tbody tr {
+    transition: background 0.2s;
 }
 
-/* Row Hover */
+table tbody tr:nth-child(even) {
+    background: #f8fbfd;
+}
 
-.container table tr:hover {
-    background: #e0f7fa;
+table tbody tr:hover {
+    background: #edf8fc;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
 }
 
 /* Bill ID */
 
-.container table td:first-child {
+.bill-id {
     font-weight: bold;
     color: #087f8c;
 }
 
-/* Status */
+/* Service */
 
-.container table td:last-child {
+.service-name {
     font-weight: bold;
-    color: #087f8c;
+    color: #344d60;
 }
 
-/* Pending Status */
+/* Amount */
 
-.container table tr:last-child td:last-child {
-    color: #d97706;
+.amount {
+    font-weight: bold;
+    color: #123c5a;
+    font-size: 14px;
 }
 
-/* Mobile */
+/* ==============================
+   PAYMENT STATUS
+============================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status-badge.pending {
+    background: #fff3d6;
+    color: #b77908;
+    border: 1px solid #f5dfaa;
+}
+
+.status-badge.completed {
+    background: #e5f7ed;
+    color: #16834b;
+    border: 1px solid #bde8ce;
+}
+
+/* ==============================
+   PAYMENT BUTTON
+============================== */
+
+.action-cell form {
+    margin: 0;
+}
+
+.pay-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #0789c9, #08649e);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    background: linear-gradient(135deg, #08649e, #064b78);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(8, 100, 158, 0.18);
+}
+
+.completed-text {
+    color: #16834b;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ==============================
+   EMPTY BILL MESSAGE
+============================== */
+
+.empty-message {
+    text-align: center;
+    padding: 55px 20px !important;
+    color: #8493a0;
+}
+
+.empty-message:hover {
+    background: transparent;
+}
+
+.empty-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5f6fc;
+    color: #0789c9;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.empty-message strong {
+    display: block;
+    font-size: 16px;
+    color: #344d60;
+    margin-bottom: 8px;
+}
+
+.empty-message p {
+    font-size: 13px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer-text {
+    text-align: center;
+    margin-top: 30px;
+    padding: 15px;
+    color: #93a1ad;
+    font-size: 12px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
 
 @media (max-width: 768px) {
 
-    .container {
-        padding: 40px 20px;
+    .navbar {
+        padding: 0 5%;
+        min-height: 68px;
     }
 
-    .container table {
-        min-width: 650px;
+    .logo {
+        font-size: 18px;
     }
 
-    .container table th,
-    .container table td {
-        padding: 15px;
+    .dashboard-btn {
+        padding: 9px 13px;
+        font-size: 12px;
     }
 
+    .billing-container {
+        width: 94%;
+        margin: 30px auto;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .billing-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 27px;
+    }
+
+    .card-heading {
+        padding: 20px;
+    }
+
+    table th,
+    table td {
+        padding: 15px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .logo span {
+        font-size: 21px;
+    }
+
+    .dashboard-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .page-heading p {
+        font-size: 12px;
+    }
+
+    .notice-box {
+        padding: 13px;
+    }
+
+    .billing-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
 }

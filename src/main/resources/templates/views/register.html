@@ -19,6 +19,7 @@
     <div class="page-container">
 
         <div class="welcome-section">
+
             <span class="welcome-tag">WELCOME TO HEALTHCARE</span>
 
             <h1>
@@ -36,6 +37,7 @@
                 <div>✓ Secure Patient Records</div>
                 <div>✓ Quality Healthcare Services</div>
             </div>
+
         </div>
 
         <div class="form-container">
@@ -88,19 +90,52 @@
                            required>
                 </div>
 
+                <!-- Password Field -->
                 <div class="input-group">
+
                     <label>Password</label>
-                    <input type="password"
-                           name="password"
-                           placeholder="Create a password"
-                           autocomplete="new-password"
-                           readonly
-                           onfocus="this.removeAttribute('readonly')"
-                           required>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               name="password"
+                               id="registerPassword"
+                               placeholder="Create a password"
+                               autocomplete="new-password"
+                               readonly
+                               onfocus="this.removeAttribute('readonly')"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                onclick="toggleRegisterPassword()"
+                                aria-label="Show password">
+
+                            <!-- Eye Icon -->
+                            <svg id="eyeIcon"
+                                 xmlns="http://www.w3.org/2000/svg"
+                                 width="21"
+                                 height="21"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
                 </div>
 
                 <div class="input-group">
                     <label>Gender</label>
+
                     <select name="gender" required>
                         <option value="">Select Gender</option>
                         <option value="Male">Male</option>
@@ -124,6 +159,46 @@
 
         </div>
     </div>
+
+    <script>
+        function toggleRegisterPassword() {
+
+            const password = document.getElementById("registerPassword");
+            const button = document.getElementById("togglePassword");
+            const icon = document.getElementById("eyeIcon");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                // Eye Off Icon
+                icon.innerHTML = `
+                    <path d="M10.58 10.58a2 2 0 0 0 2.83 2.83"/>
+                    <path d="M16.68 16.68A10.94 10.94 0 0 1 12 18
+                    C5.64 18 2 12 2 12a17.4 17.4 0 0 1 4.12-4.88"/>
+                    <path d="M9.88 5.08A10.9 10.9 0 0 1 12 5
+                    c6.36 0 10 7 10 7a17.4 17.4 0 0 1-2.14 2.86"/>
+                    <path d="M3 3l18 18"/>
+                `;
+
+                button.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                password.type = "password";
+
+                // Normal Eye Icon
+                icon.innerHTML = `
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7
+                    -3.6 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+
+                button.setAttribute("aria-label", "Show password");
+
+            }
+        }
+    </script>
 
 </body>
 </html>
