@@ -2,6 +2,7 @@
 package com.rest.springboot.controller;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
@@ -29,11 +30,26 @@ public class MedicalRecordController {
         this.medicalRecordRepository = medicalRecordRepository;
     }
 
-    private boolean isDoctor(HttpServletRequest request) {
-        String role = (String) request.getSession()
-                .getAttribute("userRole");
+    // VERIFY LOGGED-IN USER
+    private User getLoggedInUser(
+            HttpServletRequest request, String expectedRole) {
 
-        return role != null && role.equalsIgnoreCase("Doctor");
+        Integer userId = (Integer) request.getSession()
+                .getAttribute("loggedInUser");
+
+        if (userId == null) {
+            return null;
+        }
+
+        User user = userRepository.findById(userId)
+                .orElse(null);
+
+        if (user == null || user.getRole() == null
+                || !expectedRole.equalsIgnoreCase(user.getRole())) {
+            return null;
+        }
+
+        return user;
     }
 
     // ADD MEDICAL RECORD PAGE
@@ -41,7 +57,9 @@ public class MedicalRecordController {
     public String showAddMedicalRecord(
             HttpServletRequest request, Model model) {
 
-        if (!isDoctor(request)) {
+        User doctor = getLoggedInUser(request, "Doctor");
+
+        if (doctor == null) {
             return "redirect:/login";
         }
 
@@ -60,44 +78,55 @@ public class MedicalRecordController {
             @RequestParam String notes,
             HttpServletRequest request) {
 
-        if (!isDoctor(request)) {
+        User doctor = getLoggedInUser(request, "Doctor");
+
+        if (doctor == null) {
             return "redirect:/login";
         }
 
-        Integer doctorId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
+        // VALIDATE INPUT
+        if (patientId == null
+                || diagnosis == null || diagnosis.trim().isEmpty()
+                || recordDate == null || recordDate.trim().isEmpty()
+                || notes == null || notes.trim().isEmpty()
+                || notes.length() > 2000) {
 
-        if (doctorId == null) {
-            request.getSession().invalidate();
-            return "redirect:/login";
+            return "redirect:/add-medical-record";
         }
 
-        User doctor = userRepository.findById(doctorId)
-                .orElse(null);
+        // VALIDATE DATE
+        LocalDate parsedDate;
 
+        try {
+            parsedDate = LocalDate.parse(recordDate);
+
+            if (parsedDate.isAfter(LocalDate.now())) {
+                return "redirect:/add-medical-record";
+            }
+
+        } catch (DateTimeParseException e) {
+            return "redirect:/add-medical-record";
+        }
+
+        // VERIFY PATIENT
         User patient = userRepository.findById(patientId)
                 .orElse(null);
 
-        if (doctor == null
-                || !"Doctor".equalsIgnoreCase(doctor.getRole())) {
-
-            request.getSession().invalidate();
-            return "redirect:/login";
-        }
-
         if (patient == null
+                || patient.getRole() == null
                 || !"Patient".equalsIgnoreCase(patient.getRole())) {
 
             return "redirect:/add-medical-record";
         }
 
+        // CREATE MEDICAL RECORD
         MedicalRecord record = new MedicalRecord();
 
         record.setPatient(patient);
         record.setDoctorName(doctor.getName());
-        record.setDiagnosis(diagnosis);
-        record.setRecordDate(LocalDate.parse(recordDate));
-        record.setNotes(notes);
+        record.setDiagnosis(diagnosis.trim());
+        record.setRecordDate(parsedDate);
+        record.setNotes(notes.trim());
 
         medicalRecordRepository.save(record);
 
@@ -109,26 +138,17 @@ public class MedicalRecordController {
     public String medicalRecords(
             HttpServletRequest request, Model model) {
 
-        Integer patientId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
+        User patient = getLoggedInUser(request, "Patient");
 
-        if (patientId == null || !isPatient(request)) {
+        if (patient == null) {
             return "redirect:/login";
         }
 
         List<MedicalRecord> records =
-                medicalRecordRepository.findByPatient_Id(patientId);
+                medicalRecordRepository.findByPatient_Id(patient.getId());
 
         model.addAttribute("records", records);
 
         return "views/medical-records";
     }
-
-    private boolean isPatient(HttpServletRequest request) {
-        String role = (String) request.getSession()
-                .getAttribute("userRole");
-
-        return role != null && role.equalsIgnoreCase("Patient");
-    }
 }
-

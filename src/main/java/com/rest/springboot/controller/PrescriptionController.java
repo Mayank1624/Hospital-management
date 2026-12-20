@@ -29,18 +29,27 @@ public class PrescriptionController {
         this.prescriptionRepository = prescriptionRepository;
     }
 
-    private boolean isDoctor(HttpServletRequest request) {
-        String role = (String) request.getSession()
-                .getAttribute("userRole");
+    // VERIFY LOGGED-IN USER
+    private User getLoggedInUser(
+            HttpServletRequest request, String expectedRole) {
 
-        return role != null && role.equalsIgnoreCase("Doctor");
-    }
+        Integer userId = (Integer) request.getSession()
+                .getAttribute("loggedInUser");
 
-    private boolean isPatient(HttpServletRequest request) {
-        String role = (String) request.getSession()
-                .getAttribute("userRole");
+        if (userId == null) {
+            return null;
+        }
 
-        return role != null && role.equalsIgnoreCase("Patient");
+        User user = userRepository.findById(userId)
+                .orElse(null);
+
+        if (user == null
+                || user.getRole() == null
+                || !expectedRole.equalsIgnoreCase(user.getRole())) {
+            return null;
+        }
+
+        return user;
     }
 
     // ADD PRESCRIPTION PAGE
@@ -48,7 +57,9 @@ public class PrescriptionController {
     public String showAddPrescription(
             HttpServletRequest request, Model model) {
 
-        if (!isDoctor(request)) {
+        User doctor = getLoggedInUser(request, "Doctor");
+
+        if (doctor == null) {
             return "redirect:/login";
         }
 
@@ -68,43 +79,44 @@ public class PrescriptionController {
             @RequestParam(required = false) String instructions,
             HttpServletRequest request) {
 
-        if (!isDoctor(request)) {
+        User doctor = getLoggedInUser(request, "Doctor");
+
+        if (doctor == null) {
             return "redirect:/login";
         }
 
-        Integer doctorId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
+        // VALIDATE INPUT
+        if (patientId == null
+                || medicine == null || medicine.trim().isEmpty()
+                || dosage == null || dosage.trim().isEmpty()
+                || duration == null || duration.trim().isEmpty()) {
 
-        if (doctorId == null) {
-            request.getSession().invalidate();
-            return "redirect:/login";
-        }
-
-        User doctor = userRepository.findById(doctorId)
-                .orElse(null);
-
-        User patient = userRepository.findById(patientId)
-                .orElse(null);
-
-        if (doctor == null
-                || !"Doctor".equalsIgnoreCase(doctor.getRole())) {
-            request.getSession().invalidate();
-            return "redirect:/login";
-        }
-
-        if (patient == null
-                || !"Patient".equalsIgnoreCase(patient.getRole())) {
             return "redirect:/add-prescription";
         }
 
+        // VERIFY PATIENT
+        User patient = userRepository.findById(patientId)
+                .orElse(null);
+
+        if (patient == null
+                || patient.getRole() == null
+                || !"Patient".equalsIgnoreCase(patient.getRole())) {
+
+            return "redirect:/add-prescription";
+        }
+
+        // CREATE PRESCRIPTION
         Prescription prescription = new Prescription();
 
         prescription.setPatient(patient);
         prescription.setDoctorName(doctor.getName());
-        prescription.setMedicine(medicine);
-        prescription.setDosage(dosage);
-        prescription.setDuration(duration);
-        prescription.setInstructions(instructions);
+        prescription.setMedicine(medicine.trim());
+        prescription.setDosage(dosage.trim());
+        prescription.setDuration(duration.trim());
+
+        prescription.setInstructions(
+                instructions == null ? "" : instructions.trim());
+
         prescription.setPrescriptionDate(LocalDate.now());
 
         prescriptionRepository.save(prescription);
@@ -117,15 +129,14 @@ public class PrescriptionController {
     public String showPrescriptions(
             HttpServletRequest request, Model model) {
 
-        Integer patientId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
+        User patient = getLoggedInUser(request, "Patient");
 
-        if (patientId == null || !isPatient(request)) {
+        if (patient == null) {
             return "redirect:/login";
         }
 
         List<Prescription> prescriptions =
-                prescriptionRepository.findByPatient_Id(patientId);
+                prescriptionRepository.findByPatient_Id(patient.getId());
 
         model.addAttribute("prescriptions", prescriptions);
 

@@ -35,6 +35,8 @@ public class UserController {
     public String showRegisterPage(Model model) {
 
         User user = new User();
+
+        // Prevent previously entered email from appearing
         user.setEmail("");
 
         model.addAttribute("user", user);

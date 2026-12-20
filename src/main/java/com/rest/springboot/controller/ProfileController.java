@@ -21,17 +21,14 @@ public class ProfileController {
         this.userRepository = userRepository;
     }
 
-    // VIEW PROFILE
-    @GetMapping("/profile")
-    public String showProfile(
-            HttpServletRequest request,
-            Model model) {
+    // GET LOGGED-IN USER
+    private User getLoggedInUser(HttpServletRequest request) {
 
         Integer userId = (Integer) request.getSession()
                 .getAttribute("loggedInUser");
 
         if (userId == null) {
-            return "redirect:/login";
+            return null;
         }
 
         User user = userRepository.findById(userId)
@@ -39,6 +36,20 @@ public class ProfileController {
 
         if (user == null) {
             request.getSession().invalidate();
+        }
+
+        return user;
+    }
+
+    // VIEW PROFILE
+    @GetMapping("/profile")
+    public String showProfile(
+            HttpServletRequest request,
+            Model model) {
+
+        User user = getLoggedInUser(request);
+
+        if (user == null) {
             return "redirect:/login";
         }
 
@@ -50,35 +61,28 @@ public class ProfileController {
     // UPDATE PROFILE
     @PostMapping("/profile/update")
     public String updateProfile(
-            @RequestParam String name,
-            @RequestParam String phone,
-            @RequestParam String gender,
-            @RequestParam String address,
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String phone,
+            @RequestParam(required = false) String gender,
+            @RequestParam(required = false) String address,
             HttpServletRequest request) {
 
-        Integer userId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
-
-        if (userId == null) {
-            return "redirect:/login";
-        }
-
-        User user = userRepository.findById(userId)
-                .orElse(null);
+        User user = getLoggedInUser(request);
 
         if (user == null) {
-            request.getSession().invalidate();
             return "redirect:/login";
         }
 
-        if (name.trim().isEmpty()
-                || phone.trim().isEmpty()
-                || gender.trim().isEmpty()
-                || address.trim().isEmpty()) {
+        // VALIDATE INPUT
+        if (name == null || name.trim().isEmpty()
+                || phone == null || phone.trim().isEmpty()
+                || gender == null || gender.trim().isEmpty()
+                || address == null || address.trim().isEmpty()) {
 
             return "redirect:/profile?error=empty";
         }
 
+        // UPDATE ONLY ALLOWED PROFILE FIELDS
         user.setName(name.trim());
         user.setPhone(phone.trim());
         user.setGender(gender.trim());

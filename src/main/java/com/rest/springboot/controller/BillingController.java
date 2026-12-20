@@ -3,7 +3,7 @@ package com.rest.springboot.controller;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Objects;
+import java.util.Set;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,6 +21,9 @@ public class BillingController {
 
     private final BillingRepository billingRepository;
     private final UserRepository userRepository;
+
+    private static final Set<String> ALLOWED_STATUS =
+            Set.of("PENDING", "PAID", "UNPAID");
 
     public BillingController(
             BillingRepository billingRepository,
@@ -51,105 +54,113 @@ public class BillingController {
         return role != null && role.equalsIgnoreCase("Patient");
     }
 
+    private Integer getLoggedInUserId(HttpServletRequest request) {
+
+        Object loggedInUser = request.getSession()
+                .getAttribute("loggedInUser");
+
+        if (loggedInUser == null) {
+            return null;
+        }
+
+        try {
+            return Integer.valueOf(loggedInUser.toString());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     // BILLING PAGE
     @GetMapping("/billing")
     public String billing(
             HttpServletRequest request,
             Model model) {
 
-        Object loggedInUser = request.getSession()
-                .getAttribute("loggedInUser");
-
-        String role = (String) request.getSession()
-                .getAttribute("userRole");
-
-        if (loggedInUser == null || role == null) {
-            return "redirect:/login";
-        }
-
-        List<Billing> bills;
-
         if (isPatient(request)) {
 
-            Integer patientId;
+            Integer patientId = getLoggedInUserId(request);
 
-            try {
-                patientId = Integer.valueOf(
-                        loggedInUser.toString());
-            } catch (NumberFormatException e) {
+            if (patientId == null) {
+                request.getSession().invalidate();
                 return "redirect:/login";
             }
 
-            bills = billingRepository.findAll()
-                    .stream()
-                    .filter(bill ->
-                            bill.getPatient() != null
-                            && Objects.equals(
-                                    bill.getPatient().getId(),
-                                    patientId))
-                    .toList();
+            User patient = userRepository.findById(patientId)
+                    .orElse(null);
+
+            if (patient == null
+                    || patient.getRole() == null
+                    || !patient.getRole().equalsIgnoreCase("Patient")) {
+
+                request.getSession().invalidate();
+                return "redirect:/login";
+            }
+
+            List<Billing> bills =
+                    billingRepository.findByPatient_Id(patientId);
+
+            model.addAttribute("bills", bills);
 
         } else if (isAdmin(request) || isDoctor(request)) {
 
-            bills = billingRepository.findAll();
+            model.addAttribute("bills",
+                    billingRepository.findAll());
 
         } else {
             return "redirect:/login";
         }
 
-        model.addAttribute("bills", bills);
-
         return "views/billing";
     }
 
+    // DEMO PAYMENT
+    @PostMapping("/demo-pay/{billId}")
+    public String demoPay(
+            @PathVariable Integer billId,
+            HttpServletRequest request) {
 
- // DEMO PAYMENT
- @PostMapping("/demo-pay/{billId}")
- public String demoPay(
-         @PathVariable Integer billId,
-         HttpServletRequest request) {
+        if (!isPatient(request)) {
+            return "redirect:/login";
+        }
 
-     if (!isPatient(request)) {
-         return "redirect:/login";
-     }
+        Integer patientId = getLoggedInUserId(request);
 
-     Object loggedInUser = request.getSession()
-             .getAttribute("loggedInUser");
+        if (patientId == null) {
+            request.getSession().invalidate();
+            return "redirect:/login";
+        }
 
-     if (loggedInUser == null) {
-         return "redirect:/login";
-     }
+        User patient = userRepository.findById(patientId)
+                .orElse(null);
 
-     Integer patientId;
+        if (patient == null
+                || patient.getRole() == null
+                || !patient.getRole().equalsIgnoreCase("Patient")) {
 
-     try {
-         patientId = Integer.valueOf(loggedInUser.toString());
-     } catch (NumberFormatException e) {
-         return "redirect:/login";
-     }
+            request.getSession().invalidate();
+            return "redirect:/login";
+        }
 
-     Billing bill = billingRepository.findById(billId)
-             .orElse(null);
+        Billing bill = billingRepository.findById(billId)
+                .orElse(null);
 
-     if (bill == null || bill.getPatient() == null
-             || !java.util.Objects.equals(
-                     bill.getPatient().getId(), patientId)) {
-         return "redirect:/billing";
-     }
+        if (bill == null || bill.getPatient() == null
+                || !patientId.equals(bill.getPatient().getId())) {
 
-     // Already paid bill
-     if ("PAID".equalsIgnoreCase(bill.getStatus())) {
-         return "redirect:/billing";
-     }
+            return "redirect:/billing";
+        }
 
-     // DEMO PAYMENT SUCCESS
-     bill.setStatus("PAID");
-     bill.setPaymentMode("DEMO");
+        if ("PAID".equalsIgnoreCase(bill.getStatus())) {
+            return "redirect:/billing";
+        }
 
-     billingRepository.save(bill);
+        bill.setStatus("PAID");
+        bill.setPaymentMode("DEMO");
 
-     return "redirect:/billing";
- }
+        billingRepository.save(bill);
+
+        return "redirect:/billing";
+    }
 
     // GENERATE BILL PAGE
     @GetMapping("/generate-bill")
@@ -180,11 +191,25 @@ public class BillingController {
             return "redirect:/login";
         }
 
+        if (patientId == null
+                || service == null
+                || service.isBlank()
+                || amount == null
+                || !Double.isFinite(amount)
+                || amount <= 0
+                || status == null
+                || !ALLOWED_STATUS.contains(
+                        status.trim().toUpperCase())) {
+
+            return "redirect:/generate-bill";
+        }
+
         User patient = userRepository.findById(patientId)
                 .orElse(null);
 
         if (patient == null
-                || !"Patient".equalsIgnoreCase(patient.getRole())) {
+                || patient.getRole() == null
+                || !patient.getRole().equalsIgnoreCase("Patient")) {
 
             return "redirect:/generate-bill";
         }
@@ -192,9 +217,9 @@ public class BillingController {
         Billing bill = new Billing();
 
         bill.setPatient(patient);
-        bill.setService(service);
+        bill.setService(service.trim());
         bill.setAmount(amount);
-        bill.setStatus(status);
+        bill.setStatus(status.trim().toUpperCase());
         bill.setBillDate(LocalDate.now());
 
         billingRepository.save(bill);

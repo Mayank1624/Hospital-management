@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -54,9 +55,22 @@ public class AdminController {
         this.prescriptionRepository = prescriptionRepository;
     }
 
+    // CHECK ADMIN
     private boolean isAdmin(HttpServletRequest request) {
         return "Admin".equalsIgnoreCase(
                 (String) request.getSession().getAttribute("userRole"));
+    }
+
+    // CHECK PATIENT
+    private boolean isPatient(User user) {
+        return user != null
+                && "Patient".equalsIgnoreCase(user.getRole());
+    }
+
+    // CHECK DOCTOR
+    private boolean isDoctor(User user) {
+        return user != null
+                && "Doctor".equalsIgnoreCase(user.getRole());
     }
 
     // ADMIN DASHBOARD
@@ -130,7 +144,7 @@ public class AdminController {
 
         User patient = userRepository.findById(id).orElse(null);
 
-        if (patient == null) {
+        if (!isPatient(patient)) {
             return "redirect:/patients";
         }
 
@@ -156,14 +170,17 @@ public class AdminController {
 
         User patient = userRepository.findById(id).orElse(null);
 
-        if (patient == null) {
+        if (!isPatient(patient)) {
             return "redirect:/patients";
         }
 
         User existingUser =
                 userRepository.findByEmail(email.trim()).orElse(null);
 
-        if (existingUser != null && existingUser.getId() != id) {
+        if (existingUser != null
+                && !Objects.equals(
+                        existingUser.getId(), patient.getId())) {
+
             return "redirect:/patients?error=emailExists";
         }
 
@@ -188,14 +205,21 @@ public class AdminController {
             return "redirect:/login";
         }
 
+        User patient = userRepository.findById(id).orElse(null);
+
+        if (!isPatient(patient)) {
+            return "redirect:/patients";
+        }
+
         if (appointmentRepository.countByPatient_Id(id) > 0
                 || medicalRecordRepository.countByPatient_Id(id) > 0
-                || billingRepository.countByPatient_Id(id) > 0) {
+                || billingRepository.countByPatient_Id(id) > 0
+                || !prescriptionRepository.findByPatient_Id(id).isEmpty()) {
 
             return "redirect:/patients?error=linkedRecords";
         }
 
-        userRepository.deleteById(id);
+        userRepository.delete(patient);
 
         return "redirect:/patients?deleted=true";
     }
@@ -285,7 +309,7 @@ public class AdminController {
 
         User doctor = userRepository.findById(id).orElse(null);
 
-        if (doctor == null) {
+        if (!isDoctor(doctor)) {
             return "redirect:/doctors";
         }
 
@@ -314,14 +338,17 @@ public class AdminController {
 
         User doctor = userRepository.findById(id).orElse(null);
 
-        if (doctor == null) {
+        if (!isDoctor(doctor)) {
             return "redirect:/doctors";
         }
 
         User existingUser =
                 userRepository.findByEmail(email.trim()).orElse(null);
 
-        if (existingUser != null && existingUser.getId() != id) {
+        if (existingUser != null
+                && !Objects.equals(
+                        existingUser.getId(), doctor.getId())) {
+
             return "redirect:/doctors?error=emailExists";
         }
 
@@ -329,7 +356,8 @@ public class AdminController {
                 departmentRepository.findById(departmentId).orElse(null);
 
         if (department == null) {
-            return "redirect:/doctors/edit/" + id + "?error=invalidDepartment";
+            return "redirect:/doctors/edit/" + id
+                    + "?error=invalidDepartment";
         }
 
         doctor.setName(name);
@@ -360,7 +388,7 @@ public class AdminController {
 
         User doctor = userRepository.findById(id).orElse(null);
 
-        if (doctor == null) {
+        if (!isDoctor(doctor)) {
             return "redirect:/doctors";
         }
 
@@ -395,32 +423,30 @@ public class AdminController {
         return "views/departments";
     }
 
+    // ADD DEPARTMENT
+    @PostMapping("/departments/add")
+    public String addDepartment(
+            @RequestParam String name,
+            @RequestParam String description,
+            HttpServletRequest request) {
 
- // ADD DEPARTMENT
- @PostMapping("/departments/add")
- public String addDepartment(
-         @RequestParam String name,
-         @RequestParam String description,
-         HttpServletRequest request) {
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
 
-     if (!isAdmin(request)) {
-         return "redirect:/login";
-     }
+        if (departmentRepository.existsByName(name.trim())) {
+            return "redirect:/departments?error=exists";
+        }
 
-     if (departmentRepository.existsByName(name.trim())) {
-         return "redirect:/departments?error=exists";
-     }
+        Department department = new Department();
 
-     Department department = new Department();
+        department.setName(name.trim());
+        department.setDescription(description.trim());
 
-     department.setName(name.trim());
-     department.setDescription(description.trim());
+        departmentRepository.save(department);
 
-     departmentRepository.save(department);
-
-     return "redirect:/departments?added=true";
- }
-
+        return "redirect:/departments?added=true";
+    }
 
     // EDIT DEPARTMENT
     @GetMapping("/departments/edit/{id}")
@@ -445,34 +471,32 @@ public class AdminController {
         return "views/edit-department";
     }
 
+    // UPDATE DEPARTMENT
+    @PostMapping("/departments/update/{id}")
+    public String updateDepartment(
+            @PathVariable Integer id,
+            @RequestParam String name,
+            @RequestParam String description,
+            HttpServletRequest request) {
 
- // UPDATE DEPARTMENT
- @PostMapping("/departments/update/{id}")
- public String updateDepartment(
-         @PathVariable Integer id,
-         @RequestParam String name,
-         @RequestParam String description,
-         HttpServletRequest request) {
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
 
-     if (!isAdmin(request)) {
-         return "redirect:/login";
-     }
+        Department department =
+                departmentRepository.findById(id).orElse(null);
 
-     Department department =
-             departmentRepository.findById(id).orElse(null);
+        if (department == null) {
+            return "redirect:/departments";
+        }
 
-     if (department == null) {
-         return "redirect:/departments";
-     }
+        department.setName(name.trim());
+        department.setDescription(description.trim());
 
-     department.setName(name.trim());
-     department.setDescription(description.trim());
+        departmentRepository.save(department);
 
-     departmentRepository.save(department);
-
-     return "redirect:/departments?updated=true";
- }
-
+        return "redirect:/departments?updated=true";
+    }
 
     // DELETE DEPARTMENT
     @PostMapping("/departments/delete/{id}")
@@ -486,6 +510,10 @@ public class AdminController {
 
         if (userRepository.countByDepartment_Id(id) > 0) {
             return "redirect:/departments?error=linkedDoctors";
+        }
+
+        if (!departmentRepository.existsById(id)) {
+            return "redirect:/departments";
         }
 
         departmentRepository.deleteById(id);
@@ -507,8 +535,11 @@ public class AdminController {
         List<Appointment> appointments = new ArrayList<>();
 
         if (keyword == null || keyword.trim().isEmpty()) {
+
             appointments = appointmentRepository.findAll();
+
         } else {
+
             appointments.addAll(
                     appointmentRepository
                             .findByPatient_NameContainingIgnoreCase(keyword));
@@ -520,7 +551,9 @@ public class AdminController {
                 boolean alreadyExists = false;
 
                 for (Appointment existing : appointments) {
-                	if (existing.getId() == appointment.getId())  {
+                    if (Objects.equals(
+                            existing.getId(), appointment.getId())) {
+
                         alreadyExists = true;
                         break;
                     }
@@ -539,12 +572,15 @@ public class AdminController {
                         appointmentRepository.findById(appointmentId);
 
                 if (foundAppointment.isPresent()) {
+
                     Appointment found = foundAppointment.get();
 
                     boolean alreadyExists = false;
 
                     for (Appointment existing : appointments) {
-                        if (existing.getId() == found.getId()) {
+                        if (Objects.equals(
+                                existing.getId(), found.getId())) {
+
                             alreadyExists = true;
                             break;
                         }
@@ -629,6 +665,10 @@ public class AdminController {
 
         if (!isAdmin(request)) {
             return "redirect:/login";
+        }
+
+        if (!appointmentRepository.existsById(id)) {
+            return "redirect:/appointments";
         }
 
         appointmentRepository.deleteById(id);

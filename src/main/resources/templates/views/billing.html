@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Billing | HealthCare Hospital</title>
-
     <link rel="stylesheet" th:href="@{/css/style9.css}">
 </head>
 
@@ -54,6 +53,7 @@
             <div class="table-wrapper">
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Bill ID</th>
@@ -88,7 +88,7 @@
 
                             <td>
                                 <span class="status-badge"
-                                      th:classappend="${bill.status == 'Pending' ? ' pending' : ' completed'}"
+                                      th:classappend="${bill.status != null and bill.status.equalsIgnoreCase('PENDING') ? ' pending' : ' completed'}"
                                       th:text="${bill.status}">
                                 </span>
                             </td>
@@ -98,7 +98,8 @@
 
                             <td class="action-cell">
 
-                                <form th:if="${bill.status == 'Pending'}"
+                                <!-- PENDING BILL: SHOW PAY BUTTON -->
+                                <form th:if="${bill.status != null and bill.status.equalsIgnoreCase('PENDING')}"
                                       th:action="@{/demo-pay/{id}(id=${bill.id})}"
                                       method="post">
 
@@ -108,9 +109,16 @@
 
                                 </form>
 
-                                <span th:if="${bill.status != 'Pending'}"
+                                <!-- PAID BILL: SHOW COMPLETED -->
+                                <span th:if="${bill.status != null and bill.status.equalsIgnoreCase('PAID')}"
                                       class="completed-text">
                                     ✓ Completed
+                                </span>
+
+                                <!-- OTHER BILL STATUS -->
+                                <span th:if="${bill.status == null or (!bill.status.equalsIgnoreCase('PENDING') and !bill.status.equalsIgnoreCase('PAID'))}"
+                                      class="completed-text">
+                                    Payment Pending
                                 </span>
 
                             </td>
@@ -119,13 +127,18 @@
 
                         <tr th:if="${#lists.isEmpty(bills)}">
                             <td colspan="7" class="empty-message">
+
                                 <div class="empty-icon">₹</div>
+
                                 <strong>No Bills Available</strong>
+
                                 <p>Your billing records will appear here.</p>
+
                             </td>
                         </tr>
 
                     </tbody>
+
                 </table>
 
             </div>

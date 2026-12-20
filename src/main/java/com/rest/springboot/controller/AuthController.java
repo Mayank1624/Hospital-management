@@ -38,6 +38,7 @@ public class AuthController {
                 .orElse(null);
 
         if (user == null
+                || user.getPassword() == null
                 || !passwordEncoder.matches(password, user.getPassword())
                 || !role.equalsIgnoreCase(user.getRole())) {
 
@@ -67,11 +68,24 @@ public class AuthController {
     // REGISTER PATIENT
     @PostMapping("/register")
     public String register(
-            @ModelAttribute User user,
+            @RequestParam String name,
+            @RequestParam String email,
+            @RequestParam String phone,
+            @RequestParam String gender,
+            @RequestParam String address,
+            @RequestParam String password,
             Model model) {
 
-        if (userRepository.existsByEmail(
-                user.getEmail().trim())) {
+        if (email == null || email.trim().isEmpty()
+                || password == null || password.isEmpty()) {
+
+            model.addAttribute("error",
+                    "Email and password are required!");
+
+            return "views/register";
+        }
+
+        if (userRepository.existsByEmail(email.trim())) {
 
             model.addAttribute(
                     "error", "Email already registered!");
@@ -79,10 +93,16 @@ public class AuthController {
             return "views/register";
         }
 
-        user.setEmail(user.getEmail().trim());
-        user.setPassword(
-                passwordEncoder.encode(user.getPassword()));
+        User user = new User();
 
+        user.setName(name);
+        user.setEmail(email.trim());
+        user.setPhone(phone);
+        user.setGender(gender);
+        user.setAddress(address);
+        user.setPassword(passwordEncoder.encode(password));
+
+        // Public registration always creates a Patient
         user.setRole("Patient");
 
         userRepository.save(user);

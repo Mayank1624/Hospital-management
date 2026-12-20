@@ -4,6 +4,7 @@ package com.rest.springboot.controller;
 import java.util.List;
 import java.util.Map;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -39,6 +40,27 @@ public class DoctorController {
         return role != null && role.equalsIgnoreCase("Doctor");
     }
 
+    private User getLoggedInDoctor(HttpServletRequest request) {
+
+        Integer doctorId = (Integer) request.getSession()
+                .getAttribute("loggedInUser");
+
+        if (doctorId == null) {
+            return null;
+        }
+
+        User doctor = userRepository.findById(doctorId)
+                .orElse(null);
+
+        if (doctor == null
+                || doctor.getRole() == null
+                || !doctor.getRole().equalsIgnoreCase("Doctor")) {
+            return null;
+        }
+
+        return doctor;
+    }
+
     // DOCTOR APPOINTMENTS
     @GetMapping("/doctor-appointments")
     public String doctorAppointments(
@@ -49,16 +71,7 @@ public class DoctorController {
             return "redirect:/login";
         }
 
-        Integer doctorId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
-
-        if (doctorId == null) {
-            request.getSession().invalidate();
-            return "redirect:/login";
-        }
-
-        User doctor = userRepository.findById(doctorId)
-                .orElse(null);
+        User doctor = getLoggedInDoctor(request);
 
         if (doctor == null) {
             request.getSession().invalidate();
@@ -67,7 +80,7 @@ public class DoctorController {
 
         List<Appointment> appointments =
                 appointmentRepository
-                .findByDoctorNameContainingIgnoreCase(doctor.getName());
+                .findByDoctorNameIgnoreCase(doctor.getName());
 
         model.addAttribute("appointments", appointments);
 
@@ -85,17 +98,10 @@ public class DoctorController {
             return "redirect:/login";
         }
 
-        Integer doctorId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
-
-        if (doctorId == null) {
-            return "redirect:/login";
-        }
-
-        User doctor = userRepository.findById(doctorId)
-                .orElse(null);
+        User doctor = getLoggedInDoctor(request);
 
         if (doctor == null) {
+            request.getSession().invalidate();
             return "redirect:/login";
         }
 
@@ -107,16 +113,25 @@ public class DoctorController {
                 || appointment.getDoctorName() == null
                 || !appointment.getDoctorName()
                         .equalsIgnoreCase(doctor.getName())) {
+
             return "redirect:/doctor-appointments";
         }
 
-        if (!status.equals("CONFIRMED")
-                && !status.equals("COMPLETED")
-                && !status.equals("CANCELLED")) {
+        if (status == null) {
             return "redirect:/doctor-appointments";
         }
 
-        appointment.setStatus(status);
+        String normalizedStatus = status.trim()
+                .toUpperCase(Locale.ROOT);
+
+        if (!normalizedStatus.equals("CONFIRMED")
+                && !normalizedStatus.equals("COMPLETED")
+                && !normalizedStatus.equals("CANCELLED")) {
+
+            return "redirect:/doctor-appointments";
+        }
+
+        appointment.setStatus(normalizedStatus);
         appointmentRepository.save(appointment);
 
         return "redirect:/doctor-appointments";
@@ -132,16 +147,7 @@ public class DoctorController {
             return "redirect:/login";
         }
 
-        Integer doctorId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
-
-        if (doctorId == null) {
-            request.getSession().invalidate();
-            return "redirect:/login";
-        }
-
-        User doctor = userRepository.findById(doctorId)
-                .orElse(null);
+        User doctor = getLoggedInDoctor(request);
 
         if (doctor == null) {
             request.getSession().invalidate();
@@ -150,7 +156,7 @@ public class DoctorController {
 
         List<Appointment> appointments =
                 appointmentRepository
-                .findByDoctorNameContainingIgnoreCase(doctor.getName());
+                .findByDoctorNameIgnoreCase(doctor.getName());
 
         long totalAppointments = appointments.size();
 
@@ -177,29 +183,25 @@ public class DoctorController {
             return "redirect:/login";
         }
 
-        Integer doctorId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
-
-        if (doctorId == null) {
-            return "redirect:/login";
-        }
-
-        User doctor = userRepository.findById(doctorId)
-                .orElse(null);
+        User doctor = getLoggedInDoctor(request);
 
         if (doctor == null) {
+            request.getSession().invalidate();
             return "redirect:/login";
         }
 
         List<Appointment> appointments =
                 appointmentRepository
-                .findByDoctorNameContainingIgnoreCase(doctor.getName());
+                .findByDoctorNameIgnoreCase(doctor.getName());
 
         Map<Integer, User> uniquePatients = new LinkedHashMap<>();
 
         for (Appointment appointment : appointments) {
+
             if (appointment.getPatient() != null) {
+
                 User patient = appointment.getPatient();
+
                 uniquePatients.put(patient.getId(), patient);
             }
         }
