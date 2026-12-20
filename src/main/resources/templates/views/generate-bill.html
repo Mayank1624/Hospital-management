@@ -18,7 +18,7 @@
 
         <h2>💰 Generate Patient Bill</h2>
 
-        <form action="/generate-bill" method="post">
+        <form th:action="@{/generate-bill}" method="post">
 
             <label>Select Patient:</label>
 
@@ -60,8 +60,18 @@
 
         </form>
 
-        <a href="/admin-dashboard" class="back-link">
-            ← Back to Dashboard
+        <!-- BACK TO DASHBOARD -->
+
+        <a th:if="${session.userRole == 'Doctor'}"
+           th:href="@{/doctor-dashboard}"
+           class="back-link">
+             Back to Dashboard
+        </a>
+
+        <a th:if="${session.userRole == 'Admin'}"
+           th:href="@{/admin-dashboard}"
+           class="back-link">
+             Back to Dashboard
         </a>
 
     </div>

@@ -3,6 +3,7 @@ package com.rest.springboot.controller;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -56,46 +57,99 @@ public class BillingController {
             HttpServletRequest request,
             Model model) {
 
-        if (!isAdmin(request)) {
+        Object loggedInUser = request.getSession()
+                .getAttribute("loggedInUser");
+
+        String role = (String) request.getSession()
+                .getAttribute("userRole");
+
+        if (loggedInUser == null || role == null) {
             return "redirect:/login";
         }
 
-        List<Billing> bills = billingRepository.findAll();
+        List<Billing> bills;
+
+        if (isPatient(request)) {
+
+            Integer patientId;
+
+            try {
+                patientId = Integer.valueOf(
+                        loggedInUser.toString());
+            } catch (NumberFormatException e) {
+                return "redirect:/login";
+            }
+
+            bills = billingRepository.findAll()
+                    .stream()
+                    .filter(bill ->
+                            bill.getPatient() != null
+                            && Objects.equals(
+                                    bill.getPatient().getId(),
+                                    patientId))
+                    .toList();
+
+        } else if (isAdmin(request) || isDoctor(request)) {
+
+            bills = billingRepository.findAll();
+
+        } else {
+            return "redirect:/login";
+        }
+
         model.addAttribute("bills", bills);
 
         return "views/billing";
     }
 
-    // DEMO PAYMENT
-    @PostMapping("/demo-pay/{billId}")
-    public String demoPay(
-            @PathVariable Integer billId,
-            HttpServletRequest request) {
 
-        if (!isPatient(request)) {
-            return "redirect:/login";
-        }
+ // DEMO PAYMENT
+ @PostMapping("/demo-pay/{billId}")
+ public String demoPay(
+         @PathVariable Integer billId,
+         HttpServletRequest request) {
 
-        Integer patientId = (Integer) request.getSession()
-                .getAttribute("loggedInUser");
+     if (!isPatient(request)) {
+         return "redirect:/login";
+     }
 
-        if (patientId == null) {
-            return "redirect:/login";
-        }
+     Object loggedInUser = request.getSession()
+             .getAttribute("loggedInUser");
 
-        Billing bill = billingRepository.findById(billId)
-                .orElse(null);
+     if (loggedInUser == null) {
+         return "redirect:/login";
+     }
 
-        if (bill == null || bill.getPatient() == null
-                || !java.util.Objects.equals(
-                        bill.getPatient().getId(), patientId)) {
+     Integer patientId;
 
-            return "redirect:/billing";
-        }
+     try {
+         patientId = Integer.valueOf(loggedInUser.toString());
+     } catch (NumberFormatException e) {
+         return "redirect:/login";
+     }
 
-        // Payment logic will be checked separately.
-        return "redirect:/billing";
-    }
+     Billing bill = billingRepository.findById(billId)
+             .orElse(null);
+
+     if (bill == null || bill.getPatient() == null
+             || !java.util.Objects.equals(
+                     bill.getPatient().getId(), patientId)) {
+         return "redirect:/billing";
+     }
+
+     // Already paid bill
+     if ("PAID".equalsIgnoreCase(bill.getStatus())) {
+         return "redirect:/billing";
+     }
+
+     // DEMO PAYMENT SUCCESS
+     bill.setStatus("PAID");
+     bill.setPaymentMode("DEMO");
+
+     billingRepository.save(bill);
+
+     return "redirect:/billing";
+ }
 
     // GENERATE BILL PAGE
     @GetMapping("/generate-bill")

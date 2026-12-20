@@ -395,27 +395,32 @@ public class AdminController {
         return "views/departments";
     }
 
-    // ADD DEPARTMENT
-    @PostMapping("/departments/add")
-    public String addDepartment(
-            @RequestParam String name,
-            HttpServletRequest request) {
 
-        if (!isAdmin(request)) {
-            return "redirect:/login";
-        }
+ // ADD DEPARTMENT
+ @PostMapping("/departments/add")
+ public String addDepartment(
+         @RequestParam String name,
+         @RequestParam String description,
+         HttpServletRequest request) {
 
-        if (departmentRepository.existsByName(name.trim())) {
-            return "redirect:/departments?error=exists";
-        }
+     if (!isAdmin(request)) {
+         return "redirect:/login";
+     }
 
-        Department department = new Department();
-        department.setName(name.trim());
+     if (departmentRepository.existsByName(name.trim())) {
+         return "redirect:/departments?error=exists";
+     }
 
-        departmentRepository.save(department);
+     Department department = new Department();
 
-        return "redirect:/departments?added=true";
-    }
+     department.setName(name.trim());
+     department.setDescription(description.trim());
+
+     departmentRepository.save(department);
+
+     return "redirect:/departments?added=true";
+ }
+
 
     // EDIT DEPARTMENT
     @GetMapping("/departments/edit/{id}")
@@ -440,29 +445,34 @@ public class AdminController {
         return "views/edit-department";
     }
 
-    // UPDATE DEPARTMENT
-    @PostMapping("/departments/update/{id}")
-    public String updateDepartment(
-            @PathVariable Integer id,
-            @RequestParam String name,
-            HttpServletRequest request) {
 
-        if (!isAdmin(request)) {
-            return "redirect:/login";
-        }
+ // UPDATE DEPARTMENT
+ @PostMapping("/departments/update/{id}")
+ public String updateDepartment(
+         @PathVariable Integer id,
+         @RequestParam String name,
+         @RequestParam String description,
+         HttpServletRequest request) {
 
-        Department department =
-                departmentRepository.findById(id).orElse(null);
+     if (!isAdmin(request)) {
+         return "redirect:/login";
+     }
 
-        if (department == null) {
-            return "redirect:/departments";
-        }
+     Department department =
+             departmentRepository.findById(id).orElse(null);
 
-        department.setName(name.trim());
-        departmentRepository.save(department);
+     if (department == null) {
+         return "redirect:/departments";
+     }
 
-        return "redirect:/departments?updated=true";
-    }
+     department.setName(name.trim());
+     department.setDescription(description.trim());
+
+     departmentRepository.save(department);
+
+     return "redirect:/departments?updated=true";
+ }
+
 
     // DELETE DEPARTMENT
     @PostMapping("/departments/delete/{id}")
