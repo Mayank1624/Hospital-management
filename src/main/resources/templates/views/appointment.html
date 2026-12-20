@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,6 +57,11 @@
             box-sizing: border-box;
         }
 
+        input[readonly] {
+            background: #f1f6fa;
+            color: #444;
+        }
+
         button {
             width: 100%;
             margin-top: 25px;
@@ -73,130 +77,134 @@
         button:hover {
             background: #05636d;
         }
+
+        .error {
+            color: red;
+            background: #ffe6e6;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
     </style>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div>🏥 HealthCare</div>
+<nav class="navbar">
+    <div>🏥 HealthCare</div>
+    <div>
+        <a href="/patient-dashboard">Dashboard</a>
+        <a href="/my-appointments">My Appointments</a>
+    </div>
+</nav>
 
-        <div>
-            <a href="/patient-dashboard">Dashboard</a>
-            <a href="/my-appointments">My Appointments</a>
-        </div>
-    </nav>
+<div class="container">
 
-    <div class="container">
+    <h2>Book Appointment</h2>
 
-        <h2>Book Appointment</h2>
-        <div th:if="${param.error != null and param.error[0] == 'slotBooked'}"
-     style="color: red; background: #ffe6e6; padding: 12px;
-            border-radius: 6px; margin-bottom: 15px; text-align: center;">
-    This doctor already has an appointment at the selected date and time.
-    Please select another time.
-</div>
-
-        <form action="/appointment" method="post">
-
-            <label>Patient Name</label>
-            <input type="text"
-                   th:value="${patientName}"
-                   readonly>
-
-            <label>Select Department</label>
-            <select id="department" name="department" required>
-                <option value="">Select Department</option>
-            </select>
-
-            <label>Select Doctor</label>
-            <select id="doctor" name="doctorName" required>
-
-                <option value="">Select Doctor</option>
-
-                <option th:each="doctor : ${doctors}"
-                        th:value="${doctor.name}"
-                        th:text="${doctor.name}"
-                        th:attr="data-department=${doctor.department != null ? doctor.department.name : ''}"
-                        th:selected="${doctor.name == selectedDoctorName}">
-                </option>
-
-            </select>
-
-            <label>Appointment Date</label>
-            <input type="date"
-                   name="appointmentDate"
-                   required>
-
-            <label>Appointment Time</label>
-            <input type="time"
-                   name="appointmentTime"
-                   required>
-
-            <button type="submit">Book Appointment</button>
-
-        </form>
-
+    <div th:if="${error != null}"
+         class="error"
+         th:text="${error}">
     </div>
 
-    <script>
-        const departmentSelect = document.getElementById("department");
-        const doctorSelect = document.getElementById("doctor");
+    <form action="/appointment" method="post">
 
-        const allDoctors = Array.from(doctorSelect.options)
-            .filter(option => option.value !== "");
+        <label>Patient Name</label>
+        <input type="text"
+               th:value="${patient.name}"
+               readonly>
 
-        const departments = [
-            ...new Set(
-                allDoctors
-                    .map(doctor => doctor.dataset.department)
-                    .filter(department => department)
-            )
-        ];
+        <label>Select Department</label>
+        <select id="department" name="department" required>
+            <option value="">Select Department</option>
+        </select>
 
-        departments.forEach(department => {
-            const option = document.createElement("option");
-            option.value = department;
-            option.textContent = department;
-            departmentSelect.appendChild(option);
+        <label>Select Doctor</label>
+        <select id="doctor" name="doctorName" required>
+            <option value="">Select Doctor</option>
+
+            <option th:each="doctor : ${doctors}"
+                    th:value="${doctor.name}"
+                    th:text="${doctor.name}"
+                    th:attr="data-department=${doctor.department != null ? doctor.department.name : ''}"
+                    th:selected="${doctor.name == doctorName}">
+            </option>
+        </select>
+
+        <label>Appointment Date</label>
+        <input type="date"
+               name="appointmentDate"
+               required>
+
+        <label>Appointment Time</label>
+        <input type="time"
+               name="appointmentTime"
+               required>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+</div>
+
+<script>
+    const departmentSelect = document.getElementById("department");
+    const doctorSelect = document.getElementById("doctor");
+
+    const allDoctors = Array.from(doctorSelect.options)
+        .filter(option => option.value !== "");
+
+    const departments = [
+        ...new Set(
+            allDoctors
+                .map(doctor => doctor.dataset.department)
+                .filter(department => department)
+        )
+    ];
+
+    departments.forEach(department => {
+        const option = document.createElement("option");
+        option.value = department;
+        option.textContent = department;
+        departmentSelect.appendChild(option);
+    });
+
+    function filterDoctors() {
+        const selectedDepartment = departmentSelect.value;
+        const previousDoctor = doctorSelect.value;
+
+        doctorSelect.innerHTML =
+            '<option value="">Select Doctor</option>';
+
+        allDoctors.forEach(doctor => {
+            if (doctor.dataset.department === selectedDepartment) {
+                doctorSelect.appendChild(doctor.cloneNode(true));
+            }
         });
 
-        function filterDoctors() {
-            const selectedDepartment = departmentSelect.value;
-            const previousDoctor = doctorSelect.value;
+        const matchingDoctor = Array.from(doctorSelect.options)
+            .find(option => option.value === previousDoctor);
 
-            doctorSelect.innerHTML =
-                '<option value="">Select Doctor</option>';
-
-            allDoctors.forEach(doctor => {
-                if (doctor.dataset.department === selectedDepartment) {
-                    doctorSelect.appendChild(doctor.cloneNode(true));
-                }
-            });
-
-            const matchingDoctor = Array.from(doctorSelect.options)
-                .find(option => option.value === previousDoctor);
-
-            if (matchingDoctor) {
-                doctorSelect.value = previousDoctor;
-            }
+        if (matchingDoctor) {
+            doctorSelect.value = previousDoctor;
         }
+    }
 
-        departmentSelect.addEventListener("change", filterDoctors);
+    departmentSelect.addEventListener("change", filterDoctors);
 
-        const initiallySelectedDoctor =
-            allDoctors.find(doctor => doctor.selected);
+    const initiallySelectedDoctor =
+        allDoctors.find(doctor => doctor.selected);
 
-        if (initiallySelectedDoctor &&
-            initiallySelectedDoctor.dataset.department) {
+    if (initiallySelectedDoctor &&
+        initiallySelectedDoctor.dataset.department) {
 
-            departmentSelect.value =
-                initiallySelectedDoctor.dataset.department;
+        departmentSelect.value =
+            initiallySelectedDoctor.dataset.department;
 
-            filterDoctors();
-            doctorSelect.value = initiallySelectedDoctor.value;
-        }
-    </script>
+        filterDoctors();
+        doctorSelect.value = initiallySelectedDoctor.value;
+    }
+</script>
 
 </body>
 </html>
