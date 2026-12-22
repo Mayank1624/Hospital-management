@@ -1,4 +1,3 @@
-
 package com.rest.springboot.controller;
 
 import java.time.LocalDate;
@@ -674,5 +673,51 @@ public class AdminController {
         appointmentRepository.deleteById(id);
 
         return "redirect:/appointments?deleted=true";
+    }
+
+    // VIEW ALL PRESCRIPTIONS
+    @GetMapping("/admin/prescriptions")
+    public String viewAllPrescriptions(
+            HttpServletRequest request, Model model) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("prescriptions",
+                prescriptionRepository.findAll());
+
+        return "views/admin-prescriptions";
+    }
+
+    // DELETE PRESCRIPTION
+    @PostMapping("/admin/prescriptions/delete/{id}")
+    public String deletePrescription(
+            @PathVariable Integer id,
+            HttpServletRequest request) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        if (prescriptionRepository.existsById(id)) {
+            prescriptionRepository.deleteById(id);
+        }
+
+        return "redirect:/admin/prescriptions?deleted=true";
+    }
+
+    // VIEW ALL BILLS
+    @GetMapping("/admin/bills")
+    public String viewAllBills(
+            HttpServletRequest request, Model model) {
+
+        if (!isAdmin(request)) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("bills", billingRepository.findAll());
+
+        return "views/admin-bills";
     }
 }

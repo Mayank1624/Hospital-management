@@ -12,8 +12,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 20px;
+    padding: 35px 15px;
 }
 
 h2 {
@@ -24,7 +23,7 @@ h2 {
 form {
     background: white;
     width: 100%;
-    max-width: 450px;
+    max-width: 650px;
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
@@ -37,7 +36,9 @@ label {
     font-weight: bold;
 }
 
-input, select, textarea {
+input,
+select,
+textarea {
     width: 100%;
     padding: 11px;
     margin-bottom: 18px;
@@ -51,6 +52,19 @@ textarea {
     resize: vertical;
 }
 
+.medicine-box {
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.medicine-box h3 {
+    color: #2563eb;
+    margin-bottom: 18px;
+}
+
 button {
     width: 100%;
     padding: 12px;
@@ -60,10 +74,19 @@ button {
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
+    margin-top: 8px;
 }
 
 button:hover {
     background: #1d4ed8;
+}
+
+.remove-medicine {
+    background: #dc2626;
+}
+
+.remove-medicine:hover {
+    background: #b91c1c;
 }
 
 a {
@@ -75,4 +98,10 @@ a {
 
 a:hover {
     text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    form {
+        padding: 20px;
+    }
 }

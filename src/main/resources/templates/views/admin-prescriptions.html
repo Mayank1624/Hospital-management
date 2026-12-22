@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Prescriptions</title>
+   <link rel="stylesheet" href="/css/admin-prescriptions.css">
+
+    <style>
+        .prescription-card {
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .prescription-card p {
+            margin: 8px 0;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 15px 0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>💊 Manage Prescriptions</h2>
+        <a href="/admin-dashboard">Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>All Patient Prescriptions</h1>
+
+        <p th:if="${param.deleted}" style="color:green;">
+            Prescription deleted successfully.
+        </p>
+
+        <div th:if="${#lists.isEmpty(prescriptions)}">
+            <p>No prescriptions found.</p>
+        </div>
+
+        <div th:each="prescription : ${prescriptions}"
+             class="prescription-card">
+
+            <h3>💊 Prescription Details</h3>
+
+            <p>
+                <strong>Prescription ID:</strong>
+                <span th:text="${prescription.id}"></span>
+            </p>
+
+            <p>
+                <strong>Patient:</strong>
+                <span th:text="${prescription.patient != null ? prescription.patient.name : 'N/A'}"></span>
+            </p>
+
+            <p>
+                <strong>Doctor:</strong>
+                <span th:text="${prescription.doctorName}"></span>
+            </p>
+
+            <p>
+                <strong>Medicine:</strong>
+                <span th:text="${prescription.medicine}"></span>
+            </p>
+
+            <p>
+                <strong>Dosage:</strong>
+                <span th:text="${prescription.dosage}"></span>
+            </p>
+
+            <p>
+                <strong>Frequency:</strong>
+                <span th:text="${prescription.frequency ?: 'Not specified'}"></span>
+            </p>
+
+            <p>
+                <strong>Time of Day:</strong>
+                <span th:text="${prescription.timeOfDay ?: 'Not specified'}"></span>
+            </p>
+
+            <p>
+                <strong>Food Timing:</strong>
+                <span th:text="${prescription.foodTiming ?: 'Not specified'}"></span>
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                <span th:text="${prescription.duration}"></span>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <span th:text="${prescription.prescriptionDate}"></span>
+            </p>
+
+            <p>
+                <strong>Instructions:</strong>
+                <span th:text="${prescription.instructions ?: 'None'}"></span>
+            </p>
+
+            <form th:action="@{/admin/prescriptions/delete/{id}(id=${prescription.id})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this prescription?');">
+
+                <button type="submit" class="delete-btn">
+                    Delete Prescription
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

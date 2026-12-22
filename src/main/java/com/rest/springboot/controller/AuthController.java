@@ -73,6 +73,7 @@ public class AuthController {
             @RequestParam String phone,
             @RequestParam String gender,
             @RequestParam String address,
+            @RequestParam Integer age,
             @RequestParam String password,
             Model model) {
 
@@ -81,6 +82,14 @@ public class AuthController {
 
             model.addAttribute("error",
                     "Email and password are required!");
+
+            return "views/register";
+        }
+
+        if (age == null || age < 1 || age > 120) {
+
+            model.addAttribute("error",
+                    "Please enter a valid age!");
 
             return "views/register";
         }
@@ -100,7 +109,10 @@ public class AuthController {
         user.setPhone(phone);
         user.setGender(gender);
         user.setAddress(address);
-        user.setPassword(passwordEncoder.encode(password));
+        user.setAge(age);
+
+        user.setPassword(
+                passwordEncoder.encode(password));
 
         // Public registration always creates a Patient
         user.setRole("Patient");

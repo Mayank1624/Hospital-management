@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Admin Dashboard</title>
-
     <link rel="stylesheet" href="/css/style10.css">
 </head>
 
@@ -15,7 +12,6 @@
 
     <nav>
         <h2>⚙️ Admin Dashboard</h2>
-
         <a href="/profile">👤 My Profile</a>
 
         <form action="/logout" method="post">
@@ -93,6 +89,8 @@
 
         </div>
 
+        <!-- MANAGEMENT -->
+
         <h2>Management</h2>
 
         <div class="cards">
@@ -125,6 +123,22 @@
                 <h3>💰 Billing</h3>
                 <p>Generate patient bills.</p>
                 <a class="btn" href="/generate-bill">Generate Bill</a>
+            </div>
+
+            <!-- NEW: VIEW ALL BILLS -->
+
+            <div class="card">
+                <h3>📋 Billing Records</h3>
+                <p>View all patient bills and payment statuses.</p>
+                <a class="btn" href="/admin/bills">View All Bills</a>
+            </div>
+
+            <!-- NEW: MANAGE PRESCRIPTIONS -->
+
+            <div class="card">
+                <h3>💊 Prescriptions</h3>
+                <p>View and manage patient prescriptions.</p>
+                <a class="btn" href="/admin/prescriptions">Manage Prescriptions</a>
             </div>
 
         </div>

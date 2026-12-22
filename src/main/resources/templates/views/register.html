@@ -19,7 +19,6 @@
     <div class="page-container">
 
         <div class="welcome-section">
-
             <span class="welcome-tag">WELCOME TO HEALTHCARE</span>
 
             <h1>
@@ -37,7 +36,6 @@
                 <div>✓ Secure Patient Records</div>
                 <div>✓ Quality Healthcare Services</div>
             </div>
-
         </div>
 
         <div class="form-container">
@@ -90,9 +88,19 @@
                            required>
                 </div>
 
+                <!-- Age Field -->
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number"
+                           name="age"
+                           placeholder="Enter your age"
+                           min="1"
+                           max="120"
+                           required>
+                </div>
+
                 <!-- Password Field -->
                 <div class="input-group">
-
                     <label>Password</label>
 
                     <div class="password-wrapper">
@@ -111,7 +119,6 @@
                                 onclick="toggleRegisterPassword()"
                                 aria-label="Show password">
 
-                            <!-- Eye Icon -->
                             <svg id="eyeIcon"
                                  xmlns="http://www.w3.org/2000/svg"
                                  width="21"
@@ -129,7 +136,6 @@
                             </svg>
 
                         </button>
-
                     </div>
                 </div>
 
@@ -171,7 +177,6 @@
 
                 password.type = "text";
 
-                // Eye Off Icon
                 icon.innerHTML = `
                     <path d="M10.58 10.58a2 2 0 0 0 2.83 2.83"/>
                     <path d="M16.68 16.68A10.94 10.94 0 0 1 12 18
@@ -187,7 +192,6 @@
 
                 password.type = "password";
 
-                // Normal Eye Icon
                 icon.innerHTML = `
                     <path d="M2 12s3.6-7 10-7 10 7 10 7
                     -3.6 7-10 7-10-7-10-7z"/>
@@ -195,7 +199,6 @@
                 `;
 
                 button.setAttribute("aria-label", "Show password");
-
             }
         }
     </script>

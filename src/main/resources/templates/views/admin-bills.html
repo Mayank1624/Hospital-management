@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Billing Records</title>
+    <link rel="stylesheet" href="/css/admin-bills.css">
+</head>
+
+<body>
+
+    <nav>
+        <h2>💰 Billing Records</h2>
+        <a href="/admin-dashboard">Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>All Patient Bills</h1>
+
+        <div th:if="${#lists.isEmpty(bills)}" class="empty-message">
+            No billing records found.
+        </div>
+
+        <div class="table-container"
+             th:unless="${#lists.isEmpty(bills)}">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Patient Name</th>
+                        <th>Service</th>
+                        <th>Amount</th>
+                        <th>Bill Date</th>
+                        <th>Payment Status</th>
+                        <th>Payment Mode</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="bill : ${bills}">
+
+                        <td th:text="${bill.id}">1</td>
+
+                        <td th:text="${bill.patient != null ? bill.patient.name : 'N/A'}">
+                            Patient
+                        </td>
+
+                        <td th:text="${bill.service}">Service</td>
+
+                        <td>
+                            ₹<span th:text="${bill.amount}">0</span>
+                        </td>
+
+                        <td th:text="${bill.billDate}">Date</td>
+
+                        <td>
+                            <span class="status"
+                                  th:text="${bill.status}"
+                                  th:classappend="${bill.status != null and bill.status.equalsIgnoreCase('Paid')} ? ' paid' : ' pending'">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td th:text="${bill.paymentMode != null ? bill.paymentMode : 'N/A'}">
+                            N/A
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

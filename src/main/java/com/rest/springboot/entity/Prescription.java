@@ -16,6 +16,11 @@ public class Prescription {
     private String dosage;
     private String duration;
 
+    // New prescription details
+    private String frequency;
+    private String timeOfDay;
+    private String foodTiming;
+
     private LocalDate prescriptionDate;
 
     @Column(length = 2000)
@@ -64,6 +69,30 @@ public class Prescription {
         this.duration = duration;
     }
 
+    public String getFrequency() {
+        return frequency;
+    }
+
+    public void setFrequency(String frequency) {
+        this.frequency = frequency;
+    }
+
+    public String getTimeOfDay() {
+        return timeOfDay;
+    }
+
+    public void setTimeOfDay(String timeOfDay) {
+        this.timeOfDay = timeOfDay;
+    }
+
+    public String getFoodTiming() {
+        return foodTiming;
+    }
+
+    public void setFoodTiming(String foodTiming) {
+        this.foodTiming = foodTiming;
+    }
+
     public LocalDate getPrescriptionDate() {
         return prescriptionDate;
     }
@@ -88,4 +117,3 @@ public class Prescription {
         this.patient = patient;
     }
 }
-

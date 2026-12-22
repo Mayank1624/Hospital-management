@@ -1,12 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Prescription</title>
     <link rel="stylesheet" href="/css/add-prescription.css">
 </head>
+
 <body>
 
     <h2>Add Prescription</h2>
@@ -22,33 +24,128 @@
             </option>
         </select>
 
-        <br><br>
+        <h3>Medicine Details</h3>
 
-        <label>Medicine</label>
-        <input type="text" name="medicine" required>
+        <div id="medicineContainer">
 
-        <br><br>
+            <div class="medicine-box">
 
-        <label>Dosage</label>
-        <input type="text" name="dosage" required>
+                <h3>Medicine 1</h3>
 
-        <br><br>
+                <label>Medicine Name</label>
+                <input type="text" name="medicine" required>
 
-        <label>Duration</label>
-        <input type="text" name="duration" required>
+                <label>Dosage</label>
+                <input type="text" name="dosage"
+                       placeholder="As prescribed by doctor" required>
 
-        <br><br>
+                <label>Frequency</label>
+                <select name="frequency" required>
+                    <option value="">Select Frequency</option>
+                    <option>Once daily</option>
+                    <option>Twice daily</option>
+                    <option>Three times daily</option>
+                    <option>As prescribed</option>
+                </select>
 
-        <label>Instructions</label>
-        <textarea name="instructions"></textarea>
+               <label>Time of Day</label>
+    <select name="timeOfDay" required>
+        <option value="">Select Time</option>
+        <option value="Morning">Morning</option>
+        <option value="Afternoon">Afternoon</option>
+        <option value="Evening">Evening</option>
+        <option value="Night">Night</option>
+        <option value="Morning and Evening">Morning and Evening</option>
+        <option value="Morning and Night">Morning and Night</option>
+        <option value="Afternoon and Evening">Afternoon and Evening</option>
+        <option value="Morning, Afternoon and Evening">
+            Morning, Afternoon and Evening
+        </option>
+        <option value="As prescribed">As prescribed</option>
+    </select>
 
-        <br><br>
+                <label>Food Timing</label>
+                <select name="foodTiming" required>
+                    <option value="">Select Food Timing</option>
+                    <option>Empty stomach</option>
+                    <option>Before food</option>
+                    <option>After food</option>
+                    <option>With food</option>
+                    <option>As prescribed</option>
+                </select>
+
+                <label>Duration</label>
+                <input type="text" name="duration"
+                       placeholder="As prescribed by doctor" required>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="addMedicineBtn">
+            + Add Another Medicine
+        </button>
+
+        <label>Additional Instructions</label>
+        <textarea name="instructions"
+                  placeholder="Additional instructions from doctor"></textarea>
 
         <button type="submit">Save Prescription</button>
 
     </form>
 
     <a href="/doctor-dashboard">Back to Dashboard</a>
+
+    <script>
+        const container = document.getElementById("medicineContainer");
+        const addButton = document.getElementById("addMedicineBtn");
+
+        let medicineCount = 1;
+
+        addButton.addEventListener("click", function () {
+
+            medicineCount++;
+
+            const firstBox = container.querySelector(".medicine-box");
+            const newBox = firstBox.cloneNode(true);
+
+            newBox.querySelectorAll("input").forEach(input => {
+                input.value = "";
+            });
+
+            newBox.querySelectorAll("select").forEach(select => {
+                select.selectedIndex = 0;
+            });
+
+            newBox.querySelector("h3").textContent =
+                "Medicine " + medicineCount;
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+            removeButton.textContent = "Remove Medicine";
+            removeButton.className = "remove-medicine";
+
+            removeButton.addEventListener("click", function () {
+                newBox.remove();
+                updateMedicineNumbers();
+            });
+
+            newBox.appendChild(removeButton);
+            container.appendChild(newBox);
+        });
+
+        function updateMedicineNumbers() {
+            const boxes = container.querySelectorAll(".medicine-box");
+
+            boxes.forEach((box, index) => {
+                box.querySelector("h3").textContent =
+                    "Medicine " + (index + 1);
+            });
+
+            medicineCount = boxes.length;
+        }
+    </script>
 
 </body>
 </html>

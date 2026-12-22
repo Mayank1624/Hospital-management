@@ -1,65 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Prescriptions</title>
     <link rel="stylesheet" href="/css/style8.css">
 </head>
-
 <body>
 
 <nav>
     <h2>💊 My Prescriptions</h2>
-    <a href="/patient-dashboard">Dashboard</a>
+    <a href="/patient-dashboard">Back to Dashboard</a>
 </nav>
 
 <div class="container">
 
-    <h2>My Prescriptions</h2>
+    <h1>Doctor's Prescriptions</h1>
 
     <div th:if="${#lists.isEmpty(prescriptions)}">
-        <p>No prescriptions available.</p>
+        <p>No prescriptions available yet.</p>
     </div>
 
-    <div class="card" th:each="prescription : ${prescriptions}">
+    <div class="prescription-grid">
 
-        <h3>Prescription Details</h3>
+        <div th:each="prescription : ${prescriptions}" class="card">
 
-        <p>
-            <b>Doctor:</b>
-            <span th:text="${prescription.doctorName}"></span>
-        </p>
+            <h3>💊 Prescription Details</h3>
 
-        <p>
-            <b>Medicine:</b>
-            <span th:text="${prescription.medicine}"></span>
-        </p>
+            <p><strong>Doctor:</strong>
+                <span th:text="${prescription.doctorName}"></span>
+            </p>
 
-        <p>
-            <b>Dosage:</b>
-            <span th:text="${prescription.dosage}"></span>
-        </p>
+            <p><strong>Medicine:</strong>
+                <span th:text="${prescription.medicine}"></span>
+            </p>
 
-        <p>
-            <b>Duration:</b>
-            <span th:text="${prescription.duration}"></span>
-        </p>
+            <p><strong>Dosage:</strong>
+                <span th:text="${prescription.dosage}"></span>
+            </p>
 
-        <p>
-            <b>Date:</b>
-            <span th:text="${prescription.prescriptionDate}"></span>
-        </p>
+            <p><strong>Frequency:</strong>
+                <span th:text="${prescription.frequency ?: 'Not specified'}"></span>
+            </p>
 
-        <p>
-            <b>Instructions:</b>
-            <span th:text="${prescription.instructions}"></span>
-        </p>
+            <p><strong>Time of Day:</strong>
+                <span th:text="${prescription.timeOfDay ?: 'Not specified'}"></span>
+            </p>
+
+            <p><strong>Food Timing:</strong>
+                <span th:text="${prescription.foodTiming ?: 'Not specified'}"></span>
+            </p>
+
+            <p><strong>Duration:</strong>
+                <span th:text="${prescription.duration}"></span>
+            </p>
+
+            <p><strong>Prescription Date:</strong>
+                <span th:text="${prescription.prescriptionDate}"></span>
+            </p>
+
+            <p><strong>Additional Instructions:</strong>
+                <span th:text="${prescription.instructions ?: 'None'}"></span>
+            </p>
+
+        </div>
 
     </div>
-
 </div>
 
 </body>

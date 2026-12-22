@@ -1,12 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Patients</title>
+
     <link rel="stylesheet" href="/css/style3.css">
     <link rel="stylesheet" href="/css/doctor-patients.css">
 </head>
+
 <body>
 
 <nav>
@@ -15,6 +19,7 @@
 </nav>
 
 <div class="container">
+
     <h1>My Patients</h1>
 
     <table>
@@ -24,6 +29,8 @@
                 <th>Email</th>
                 <th>Phone</th>
                 <th>Gender</th>
+                <th>Address</th>
+                <th>Age</th>
             </tr>
         </thead>
 
@@ -33,13 +40,16 @@
                 <td th:text="${patient.email}">Email</td>
                 <td th:text="${patient.phone}">Phone</td>
                 <td th:text="${patient.gender}">Gender</td>
+                <td th:text="${patient.address}">Address</td>
+                <td th:text="${patient.age != null ? patient.age : 'Not Available'}">Age</td>
             </tr>
 
             <tr th:if="${#lists.isEmpty(patients)}">
-                <td colspan="4">No patients found.</td>
+                <td colspan="6">No patients found.</td>
             </tr>
         </tbody>
     </table>
+
 </div>
 
 </body>

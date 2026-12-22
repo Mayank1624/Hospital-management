@@ -44,96 +44,86 @@ nav a:hover {
 
 /* MAIN CONTAINER */
 .container {
-    width: 86%;
-    max-width: 1000px;
+    width: 90%;
+    max-width: 1250px;
     margin: 45px auto;
 }
 
-.container > h2 {
+.container h1 {
     color: #123b50;
     font-size: 28px;
     margin-bottom: 25px;
 }
 
+/* PRESCRIPTION GRID */
+.prescription-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+    margin-top: 25px;
+}
+
 /* PRESCRIPTION CARD */
-.container > .card {
-    max-width: 750px;
-    margin: 0 auto 25px;
+.prescription-grid .card {
+    width: 100%;
+    margin: 0;
     background: white;
-    padding: 32px;
+    padding: 28px;
     border-radius: 16px;
     border: 1px solid #e2edf2;
+    border-top: 5px solid #0891b2;
     box-shadow: 0 8px 25px rgba(15, 50, 75, 0.08);
-    position: relative;
-    overflow: hidden;
     transition: 0.3s;
 }
 
-.container > .card:hover {
+.prescription-grid .card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(15, 50, 75, 0.13);
 }
 
-.container > .card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 6px;
-    background: linear-gradient(90deg, #0891b2, #14b8a6);
-}
-
 /* CARD HEADING */
-.container > .card h3 {
+.prescription-grid .card h3 {
     color: #075985;
-    font-size: 23px;
-    margin-bottom: 22px;
+    font-size: 22px;
+    margin-bottom: 20px;
     padding-bottom: 15px;
     border-bottom: 1px solid #e5edf3;
 }
 
 /* DETAILS */
-.container > .card p {
-    padding: 13px 15px;
-    margin-bottom: 9px;
+.prescription-grid .card p {
+    padding: 12px 14px;
+    margin-bottom: 10px;
     background: #f8fafc;
     border-radius: 8px;
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.7;
     color: #64748b;
     overflow-wrap: anywhere;
 }
 
-.container > .card p b {
-    display: inline-block;
-    min-width: 125px;
+.prescription-grid .card p strong {
     color: #123b50;
 }
 
 /* MEDICINE HIGHLIGHT */
-.container > .card p:nth-of-type(2) {
+.prescription-grid .card p:nth-of-type(2) {
     background: #e0f7fa;
     color: #087f8c;
 }
 
-.container > .card p:last-child {
-    margin-bottom: 0;
-}
-
 /* EMPTY MESSAGE */
-.container > div:first-of-type p {
+.container > div:not(.prescription-grid) p {
     background: white;
     padding: 25px;
     border-radius: 12px;
     text-align: center;
     color: #64748b;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
 /* MOBILE RESPONSIVE */
 @media (max-width: 768px) {
-
     nav {
         padding: 16px 5%;
     }
@@ -147,19 +137,15 @@ nav a:hover {
         margin: 30px auto;
     }
 
-    .container > h2 {
+    .container h1 {
         font-size: 23px;
     }
 
-    .container > .card {
-        padding: 25px 18px;
+    .prescription-grid {
+        grid-template-columns: 1fr;
     }
 
-    .container > .card h3 {
-        font-size: 20px;
-    }
-
-    .container > .card p b {
-        min-width: 105px;
+    .prescription-grid .card {
+        padding: 22px 18px;
     }
 }

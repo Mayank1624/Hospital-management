@@ -2,6 +2,7 @@
 package com.rest.springboot.controller;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Controller;
@@ -29,7 +30,6 @@ public class PrescriptionController {
         this.prescriptionRepository = prescriptionRepository;
     }
 
-    // VERIFY LOGGED-IN USER
     private User getLoggedInUser(
             HttpServletRequest request, String expectedRole) {
 
@@ -69,13 +69,16 @@ public class PrescriptionController {
         return "views/add-prescription";
     }
 
-    // SAVE PRESCRIPTION
+    // SAVE MULTIPLE MEDICINES
     @PostMapping("/add-prescription")
     public String savePrescription(
             @RequestParam Integer patientId,
-            @RequestParam String medicine,
-            @RequestParam String dosage,
-            @RequestParam String duration,
+            @RequestParam("medicine") List<String> medicines,
+            @RequestParam("dosage") List<String> dosages,
+            @RequestParam("frequency") List<String> frequencies,
+            @RequestParam("timeOfDay") List<String> timesOfDay,
+            @RequestParam("foodTiming") List<String> foodTimings,
+            @RequestParam("duration") List<String> durations,
             @RequestParam(required = false) String instructions,
             HttpServletRequest request) {
 
@@ -85,41 +88,62 @@ public class PrescriptionController {
             return "redirect:/login";
         }
 
-        // VALIDATE INPUT
-        if (patientId == null
-                || medicine == null || medicine.trim().isEmpty()
-                || dosage == null || dosage.trim().isEmpty()
-                || duration == null || duration.trim().isEmpty()) {
-
-            return "redirect:/add-prescription";
-        }
-
-        // VERIFY PATIENT
         User patient = userRepository.findById(patientId)
                 .orElse(null);
 
         if (patient == null
                 || patient.getRole() == null
                 || !"Patient".equalsIgnoreCase(patient.getRole())) {
+            return "redirect:/add-prescription";
+        }
+
+        int count = medicines.size();
+
+        if (count == 0
+                || dosages.size() != count
+                || frequencies.size() != count
+                || timesOfDay.size() != count
+                || foodTimings.size() != count
+                || durations.size() != count) {
 
             return "redirect:/add-prescription";
         }
 
-        // CREATE PRESCRIPTION
-        Prescription prescription = new Prescription();
+        List<Prescription> prescriptionList = new ArrayList<>();
 
-        prescription.setPatient(patient);
-        prescription.setDoctorName(doctor.getName());
-        prescription.setMedicine(medicine.trim());
-        prescription.setDosage(dosage.trim());
-        prescription.setDuration(duration.trim());
+        for (int i = 0; i < count; i++) {
 
-        prescription.setInstructions(
-                instructions == null ? "" : instructions.trim());
+            if (medicines.get(i).trim().isEmpty()
+                    || dosages.get(i).trim().isEmpty()
+                    || frequencies.get(i).trim().isEmpty()
+                    || timesOfDay.get(i).trim().isEmpty()
+                    || foodTimings.get(i).trim().isEmpty()
+                    || durations.get(i).trim().isEmpty()) {
 
-        prescription.setPrescriptionDate(LocalDate.now());
+                return "redirect:/add-prescription";
+            }
 
-        prescriptionRepository.save(prescription);
+            Prescription prescription = new Prescription();
+
+            prescription.setPatient(patient);
+            prescription.setDoctorName(doctor.getName());
+
+            prescription.setMedicine(medicines.get(i).trim());
+            prescription.setDosage(dosages.get(i).trim());
+            prescription.setFrequency(frequencies.get(i).trim());
+            prescription.setTimeOfDay(timesOfDay.get(i).trim());
+            prescription.setFoodTiming(foodTimings.get(i).trim());
+            prescription.setDuration(durations.get(i).trim());
+
+            prescription.setInstructions(
+                    instructions == null ? "" : instructions.trim());
+
+            prescription.setPrescriptionDate(LocalDate.now());
+
+            prescriptionList.add(prescription);
+        }
+
+        prescriptionRepository.saveAll(prescriptionList);
 
         return "redirect:/doctor-dashboard";
     }

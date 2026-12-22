@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263445;
+}
+
+nav {
+    background: #123b5d;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav h2 {
+    font-size: 23px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #9bd9ff;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.container h1 {
+    color: #123b5d;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.prescription-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #1685a9;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    transition: 0.2s ease;
+}
+
+.prescription-card:hover {
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.11);
+}
+
+.prescription-card h3 {
+    color: #126080;
+    font-size: 20px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5edf2;
+}
+
+.prescription-card p {
+    margin: 12px 0;
+    line-height: 1.5;
+    color: #455468;
+    overflow-wrap: anywhere;
+}
+
+.prescription-card strong {
+    color: #1d344a;
+    display: inline-block;
+    min-width: 155px;
+}
+
+.delete-btn {
+    margin-top: 15px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #b92332;
+}
+
+.back-btn {
+    display: inline-block;
+    margin: 15px 0;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .container h1 {
+        font-size: 23px;
+    }
+
+    .prescription-card {
+        padding: 18px;
+    }
+
+    .prescription-card strong {
+        min-width: 0;
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    nav h2 {
+        font-size: 19px;
+    }
+}
